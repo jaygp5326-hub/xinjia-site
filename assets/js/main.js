@@ -1,0 +1,195 @@
+/* =========================================================
+   王信傑個人網站｜共用功能
+   - 手機選單開合
+   - 依 data.js 產生作品卡、經歷清單
+   - 作品頁篩選
+   - 複製 Email
+   - 合作洽詢表單（打開 Email 草稿）
+   ========================================================= */
+(function () {
+  "use strict";
+  var DATA = window.SITE_DATA || {};
+  var CATS = DATA.categories || {};
+
+  /* ---------- 小工具 ---------- */
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "className") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function youtubeId(url) {
+    if (!url) return null;
+    var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function sourceName(url) {
+    if (!url) return "";
+    if (url.indexOf("instagram.com") > -1) return "IG";
+    if (url.indexOf("facebook.com") > -1) return "FB";
+    if (url.indexOf("youtube.com") > -1 || url.indexOf("youtu.be") > -1) return "YouTube";
+    return "Web";
+  }
+
+  /* ---------- 作品卡 ---------- */
+  function workCard(w) {
+    var hasUrl = !!w.url;
+    var card = el(hasUrl ? "a" : "div", { className: "work-card" });
+    if (hasUrl) { card.href = w.url; card.target = "_blank"; card.rel = "noopener"; }
+
+    var thumbSrc = w.thumb || (youtubeId(w.url) ? "https://i.ytimg.com/vi/" + youtubeId(w.url) + "/hqdefault.jpg" : null);
+    if (thumbSrc) {
+      var img = el("img", { className: "thumb", src: thumbSrc, alt: "", loading: "lazy" });
+      img.addEventListener("error", function () {
+        img.remove();
+        card.classList.add("no-thumb");
+      });
+      card.appendChild(img);
+    } else {
+      card.classList.add("no-thumb");
+    }
+    card.setAttribute("data-source", sourceName(w.url));
+
+    var tag = w.year + "｜" + (w.role || CATS[w.category] || "");
+    card.appendChild(el("div", { className: "meta" }, [
+      el("span", { className: "tag", text: tag }),
+      el("span", { className: "title", text: w.title })
+    ]));
+    return card;
+  }
+
+  function renderWorks(container, list) {
+    container.innerHTML = "";
+    list.forEach(function (w) { container.appendChild(workCard(w)); });
+  }
+
+  /* 首頁精選 */
+  var featured = document.getElementById("featured-grid");
+  if (featured && DATA.works) {
+    renderWorks(featured, DATA.works.filter(function (w) { return w.featured; }).slice(0, 4));
+  }
+
+  /* 作品頁：全部＋篩選 */
+  var allGrid = document.getElementById("works-grid");
+  var filterBar = document.getElementById("works-filters");
+  if (allGrid && DATA.works) {
+    var sorted = DATA.works.slice().sort(function (a, b) { return b.year - a.year; });
+    var current = "all";
+
+    function apply() {
+      var list = current === "all" ? sorted : sorted.filter(function (w) { return w.category === current; });
+      renderWorks(allGrid, list);
+      Array.prototype.forEach.call(filterBar.querySelectorAll(".chip"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-filter") === current ? "true" : "false");
+      });
+    }
+
+    if (filterBar) {
+      var keys = ["all"].concat(Object.keys(CATS));
+      keys.forEach(function (k) {
+        var n = k === "all" ? sorted.length : sorted.filter(function (w) { return w.category === k; }).length;
+        var btn = el("button", { type: "button", className: "chip", "data-filter": k, "aria-pressed": "false" }, [
+          document.createTextNode(k === "all" ? "全部" : CATS[k]),
+          el("span", { className: "count", text: String(n) })
+        ]);
+        btn.addEventListener("click", function () { current = k; apply(); });
+        filterBar.appendChild(btn);
+      });
+      /* 網址帶 #commercial 這類分類時，直接切到那一類 */
+      var fromHash = (location.hash || "").replace("#", "");
+      if (CATS[fromHash]) current = fromHash;
+    }
+    apply();
+  }
+
+  /* ---------- 經歷清單 ---------- */
+  function renderList(id, items, withPlace) {
+    var ul = document.getElementById(id);
+    if (!ul || !items) return;
+    items.forEach(function (it) {
+      var row = el(it.url ? "a" : "div", { className: "row" + (it.highlight ? " hl" : "") });
+      if (it.url) { row.href = it.url; row.target = "_blank"; row.rel = "noopener"; }
+      row.appendChild(el("span", { className: "y", text: String(it.year) }));
+      row.appendChild(el("span", { className: "t", text: it.title }));
+      if (withPlace && it.place) row.appendChild(el("span", { className: "p", text: it.place }));
+      ul.appendChild(el("li", {}, [row]));
+    });
+  }
+  renderList("list-results", DATA.results, true);
+  renderList("list-teaching", DATA.teaching, false);
+
+  /* 數字：作品數自動算 */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function (node) {
+    var key = node.getAttribute("data-count");
+    var works = DATA.works || [];
+    var n = 0;
+    if (key === "commercial+ad") n = works.filter(function (w) { return w.category === "commercial" || w.category === "ad"; }).length;
+    else if (key === "media") n = works.filter(function (w) { return w.category === "media"; }).length;
+    if (n) node.textContent = key === "commercial+ad" ? Math.floor(n / 10) * 10 + "+" : String(n);
+  });
+
+  /* ---------- 手機選單 ---------- */
+  var menuBtn = document.querySelector(".menu-btn");
+  var navLinks = document.getElementById("nav-links");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", function () {
+      var open = navLinks.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.textContent = open ? "關閉" : "選單";
+    });
+  }
+
+  /* 目前頁面在選單上標示 */
+  var page = document.body.getAttribute("data-page");
+  if (page) {
+    var current = document.querySelector('.nav-links a[data-page="' + page + '"]');
+    if (current) current.setAttribute("aria-current", "page");
+  }
+
+  /* ---------- 複製 Email ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var done = function () { var t = btn.textContent; btn.textContent = "已複製"; setTimeout(function () { btn.textContent = t; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt("複製這個 Email：", text); });
+      } else {
+        window.prompt("複製這個 Email：", text);
+      }
+    });
+  });
+
+  /* ---------- 合作洽詢表單 ---------- */
+  var form = document.getElementById("inquiry-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var subject = "【合作洽詢】" + (f.company.value || f.name.value) + "｜" + f.type.value;
+      var body = [
+        "姓名：" + f.name.value,
+        "公司／單位：" + f.company.value,
+        "聯絡方式：" + f.contact.value,
+        "合作類型：" + f.type.value,
+        "預計日期：" + f.date.value,
+        "預算範圍：" + f.budget.value,
+        "",
+        "需求說明：",
+        f.message.value
+      ].join("\n");
+      var to = (DATA.profile && DATA.profile.email) || "";
+      window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var note = document.getElementById("form-status");
+      if (note) note.textContent = "已打開你的 Email 程式，確認內容後按寄出。沒有跳出來的話，請直接寄到 " + to;
+    });
+  }
+
+  /* 頁尾年份 */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (n) { n.textContent = new Date().getFullYear(); });
+})();
