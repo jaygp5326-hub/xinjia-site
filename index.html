@@ -52,6 +52,25 @@
 
 <main id="main" class="wrap stack">
 
+  <!-- 三個入口：品牌優先，再來是上課、認識我 -->
+  <section class="entries" aria-label="你想找我做什麼">
+    <a class="entry primary" href="contact.html">
+      <span class="k">品牌・製作公司</span>
+      <span class="h">找我拍攝、表演、動作指導</span>
+      <span class="go">合作洽詢 →</span>
+    </a>
+    <a class="entry" href="courses.html">
+      <span class="k">想學跑酷</span>
+      <span class="h">兒童、成人課程與工作坊</span>
+      <span class="go">看課程 →</span>
+    </a>
+    <a class="entry" href="about.html">
+      <span class="k">認識我</span>
+      <span class="h">比賽成績、故事與長影片</span>
+      <span class="go">關於我 →</span>
+    </a>
+  </section>
+
   <!-- 戰績條：只放最強的 4 個 -->
   <section aria-label="比賽成績">
     <div class="results-strip">
@@ -62,24 +81,36 @@
     </div>
   </section>
 
-  <!-- 數字 -->
+  <!-- 數字：32 萬來自 IG 洞察報告（2026-12-08），之後有更高的再改 -->
   <section class="stats" aria-label="經歷數字">
-    <div><div class="stat-num">6+</div><div class="stat-label">年跑酷訓練</div></div>
-    <div><div class="stat-num" data-count="commercial+ad">20+</div><div class="stat-label">商業拍攝與廣告</div></div>
+    <div><div class="stat-num">32萬</div><div class="stat-label">單支 Reels 最高瀏覽</div></div>
+    <div><div class="stat-num" data-count="brand+film">18</div><div class="stat-label">支品牌與影視作品</div></div>
     <div><div class="stat-num" data-count="media">9</div><div class="stat-label">次節目與媒體採訪</div></div>
     <div><div class="stat-num">3</div><div class="stat-label">座國際賽獎牌</div></div>
   </section>
 
-  <!-- 精選作品：在 data.js 把 featured 設成 true 的 4 個 -->
-  <section aria-labelledby="featured-title" style="display:flex;flex-direction:column;gap:32px;">
+  <!-- 品牌合作精選：data.js 裡 featuredBrand: true 的 3 個 -->
+  <section aria-labelledby="brand-title" class="block">
+    <div class="section-head">
+      <h2 id="brand-title" class="display section-title">Brand<br>Works</h2>
+      <div class="section-aside">
+        <p class="muted">品牌合作精選。社群短影音可以從企劃、拍攝到剪輯一手包辦，畫面裡每一個動作都是真的。</p>
+        <a class="text-link" href="works.html#brand">看全部品牌合作 →</a>
+      </div>
+    </div>
+    <div class="works-grid trio" id="brand-grid"></div>
+  </section>
+
+  <!-- 作品精選：data.js 裡 featured: true 的 3 個 -->
+  <section aria-labelledby="featured-title" class="block">
     <div class="section-head">
       <h2 id="featured-title" class="display section-title">Featured<br>Work</h2>
-      <div style="display:flex;flex-direction:column;gap:10px;max-width:26em;">
-        <p class="muted">MV 動作指導、品牌廣告、電視節目。20 支以上的商業作品，每一個動作都是真的。</p>
+      <div class="section-aside">
+        <p class="muted">作品精選。形象影片、短片比賽和年度回顧，看我怎麼用跑酷說故事。</p>
         <a class="text-link" href="works.html">看全部作品 →</a>
       </div>
     </div>
-    <div class="works-grid featured" id="featured-grid"></div>
+    <div class="works-grid trio" id="featured-grid"></div>
   </section>
 
   <!-- 合作項目＋課程 -->
@@ -90,14 +121,15 @@
         <div><h3>01 商業拍攝</h3><p>廣告、形象片的跑酷演出</p></div>
         <div><h3>02 動作指導</h3><p>MV、短片的動作設計與現場安全</p></div>
         <div><h3>03 跑酷表演</h3><p>活動、開幕、校園演出</p></div>
-        <div><h3>04 品牌合作</h3><p>業配短影音與長期贊助方案</p></div>
+        <div><h3>04 品牌合作</h3><p>社群短影音與長期贊助方案</p></div>
       </div>
       <a class="text-link" href="contact.html">寄合作需求 →</a>
     </div>
     <div class="side">
       <h2 class="section-title-zh">想學跑酷？</h2>
-      <p class="muted">成人初階班、跑酷大師工作坊、兒童私人課。從安全落地開始。</p>
+      <p class="muted">兒童小班、成人小班、初階班和工作坊。企業團建、學校社團也可以談。</p>
       <a class="text-link" href="courses.html">看課程 →</a>
+      <a class="text-link" href="courses.html#free">先看免費教學影片 →</a>
     </div>
   </section>
 
