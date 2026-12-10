@@ -126,6 +126,22 @@
     }
   }
 
+  /* ---------- 照片 ---------- */
+  var PHOTOS = DATA.photos || [];
+  function renderPhotos(box, list) {
+    box.innerHTML = "";
+    list.forEach(function (ph) {
+      var fig = el("figure", { className: "photo" }, [el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" })]);
+      if (ph.caption) fig.appendChild(el("figcaption", { text: ph.caption }));
+      box.appendChild(fig);
+    });
+  }
+  var photoHome = document.getElementById("photo-grid");
+  if (photoHome && PHOTOS.length) {
+    renderPhotos(photoHome, PHOTOS.slice(0, 6));
+    document.getElementById("photos-home").hidden = false;
+  }
+
   /* 作品頁：全部＋篩選 */
   var allGrid = document.getElementById("works-grid");
   var filterBar = document.getElementById("works-filters");
@@ -133,9 +149,13 @@
     var sorted = DATA.works.slice().sort(function (a, b) { return b.year - a.year; });
     var current = "all";
 
+    var wall = document.getElementById("photo-wall");
     function apply() {
+      var isPhotos = current === "photos";
+      allGrid.hidden = isPhotos;
+      if (wall) { wall.hidden = !isPhotos; if (isPhotos) renderPhotos(wall, PHOTOS); }
       var list = current === "all" ? sorted : sorted.filter(function (w) { return w.category === current; });
-      renderWorks(allGrid, list);
+      if (!isPhotos) renderWorks(allGrid, list);
       Array.prototype.forEach.call(filterBar.querySelectorAll(".chip"), function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-filter") === current ? "true" : "false");
       });
@@ -143,10 +163,11 @@
 
     if (filterBar) {
       var keys = ["all"].concat(Object.keys(CATS));
+      if (PHOTOS.length) keys.push("photos");
       keys.forEach(function (k) {
-        var n = k === "all" ? sorted.length : sorted.filter(function (w) { return w.category === k; }).length;
+        var n = k === "all" ? sorted.length : k === "photos" ? PHOTOS.length : sorted.filter(function (w) { return w.category === k; }).length;
         var btn = el("button", { type: "button", className: "chip", "data-filter": k, "aria-pressed": "false" }, [
-          document.createTextNode(k === "all" ? "全部" : CATS[k]),
+          document.createTextNode(k === "all" ? "全部" : k === "photos" ? "照片牆" : CATS[k]),
           el("span", { className: "count", text: String(n) })
         ]);
         btn.addEventListener("click", function () { current = k; apply(); });
@@ -154,7 +175,7 @@
       });
       /* 網址帶 #commercial 這類分類時，直接切到那一類 */
       var fromHash = (location.hash || "").replace("#", "");
-      if (CATS[fromHash]) current = fromHash;
+      if (CATS[fromHash] || (fromHash === "photos" && PHOTOS.length)) current = fromHash;
     }
     apply();
   }

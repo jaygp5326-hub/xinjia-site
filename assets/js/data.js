@@ -94,6 +94,15 @@ window.SITE_DATA = {
     { year: 2022, category: "creative", title: "貓抓獵人 cathunter & flowkiller", url: "https://www.youtube.com/watch?v=1M1peeWGPqM" }
   ],
 
+  /* 照片牆：照片放 images/photos/，每張 200KB 以內。前 6 張會出現在首頁
+     { src: "images/photos/01.jpg", alt: "照片內容說明", caption: "（選填）地點或活動" } */
+  photos: [
+    { src: "images/photos/01.jpg", alt: "王信傑在藍天下跳躍" },
+    { src: "images/photos/02.jpg", alt: "王信傑在水泥牆上飛撲", caption: "HOKA Challenger 7 拍攝" },
+    { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱" },
+    { src: "images/photos/04.jpg", alt: "王信傑在攀岩館" }
+  ],
+
   /* 跑酷長影片（關於頁）：想加就在這裡多一行，只支援 YouTube */
   longVideos: [
     { year: 2026, title: "跑酷形象影片", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },

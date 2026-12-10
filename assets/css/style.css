@@ -368,3 +368,76 @@ p { margin: 0; }
   .works-grid.trio { grid-template-columns: minmax(0, 1fr); }
   .works-grid.trio .work-card { aspect-ratio: 16 / 10; }
 }
+
+/* =========================================================
+   2026-12-10 第二輪：首頁簡介、照片、頁尾圖示
+   ========================================================= */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 48px; align-items: center; }
+.intro-photo { aspect-ratio: 4 / 5; background: var(--navy-2) url("../../images/portrait.jpg") center / cover no-repeat; }
+.intro-text { display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
+@media (max-width: 760px) { .intro { grid-template-columns: 1fr; } .intro-photo { aspect-ratio: 4 / 3; } }
+.divided { border-top: 2px solid var(--line); padding-top: 32px; gap: 20px; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.photo-grid .photo { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--navy-2); }
+.photo-grid .photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo-grid .photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; font-size: 13px; font-weight: 700; color: var(--white); background: rgba(14,26,43,.75); }
+.photo-grid.wall { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+@media (max-width: 760px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.footer-top .section-title-zh { color: var(--white); }
+.footer-icons { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.icon-link { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 56px; min-height: 44px; padding: 6px 4px; color: var(--white); text-decoration: none; }
+.icon-link svg { width: 30px; height: 30px; }
+.icon-link span { font-size: 12px; color: var(--muted-dark); }
+.icon-link:hover svg { transform: translateY(-2px); }
+.footer-mail { font-size: 14px; color: var(--muted-dark); }
+[hidden] { display: none !important; }
+@media (max-width: 420px) { .footer-icons { gap: 4px 6px; } .icon-link { min-width: 54px; } }
+.intro-photo, .bio .portrait { background-position: center 12%; }
+.photo-grid:not(.wall) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+@media (max-width: 760px) {
+  .photo-grid:not(.wall) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-media { background-position: center, center, 62% center !important; }
+}
+
+/* =========================================================
+   2026-12-10 定案風格：第 2 版「IG 黃」深色版
+   深色背景、亮色字、黃色只當字色和按鈕，不當文字底色；大標用中文
+   ========================================================= */
+:root {
+  --navy: #070D17;          /* 頁首、Hero、頁尾 */
+  --navy-2: #16233A;        /* 卡片 */
+  --paper: #0E1A2B;         /* 頁面底色（深） */
+  --ink: #F4F6F9;           /* 內文（亮） */
+  --muted: #B4C0D0;
+  --muted-dark: #B4C0D0;
+  --accent: #FFD400;        /* IG 黃 */
+  --accent-on-dark: #FFD400;
+  --line: #3A4D69;
+  color-scheme: dark;
+}
+.btn-primary { background: var(--accent); color: #070D17; }
+.btn-primary:hover { background: #FFE34D; }
+.nav-links .nav-cta { background: var(--accent); color: #070D17; }
+.nav-links .nav-cta:hover, .nav-links .nav-cta[aria-current="page"] { background: #FFE34D; color: #070D17; }
+.card, .pick { background: var(--navy-2); color: var(--ink); }
+.card.dark, .pick.dark { background: #070D17; border-top-color: var(--accent); }
+.pick .go { color: var(--ink); }
+.list li { border-bottom-color: #26364F; }
+.field input, .field select, .field textarea { background: var(--navy-2); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); color: #070D17; border-color: var(--accent); }
+.work-card.no-thumb::before { color: #2C3F5E; }
+.group-box { border: 2px solid var(--line); }
+.work-card .tag, .tut-card .tag { color: var(--accent); }
+/* 中文大標 */
+.display { font-family: var(--font-body); font-style: normal; font-weight: 900; text-transform: none; letter-spacing: 0; line-height: 1.12; }
+.hero h1 { font-size: clamp(72px, 16vw, 200px); line-height: 1.05; color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+.page-hero h1 { font-size: clamp(48px, 9vw, 112px); }
+.section-title { font-size: clamp(36px, 6vw, 64px); }
+.page-hero .eyebrow { display: none; }
+/* 頁尾圖示：只有圖示 */
+.icon-link { min-width: 48px; min-height: 48px; justify-content: center; }
+.icon-link svg { width: 32px; height: 32px; }
+.footer-icons { gap: 8px 16px; }
+.icon-link svg path[fill="var(--navy)"], .icon-link svg text { fill: #070D17; }
