@@ -69,10 +69,61 @@
     list.forEach(function (w) { container.appendChild(workCard(w)); });
   }
 
-  /* 首頁精選 */
+  /* 首頁精選：作品精選（featured）＋品牌合作精選（featuredBrand） */
   var featured = document.getElementById("featured-grid");
   if (featured && DATA.works) {
-    renderWorks(featured, DATA.works.filter(function (w) { return w.featured; }).slice(0, 4));
+    renderWorks(featured, DATA.works.filter(function (w) { return w.featured; }).slice(0, 3));
+  }
+  var brandGrid = document.getElementById("brand-grid");
+  if (brandGrid && DATA.works) {
+    renderWorks(brandGrid, DATA.works.filter(function (w) { return w.featuredBrand; }).slice(0, 3));
+  }
+
+  /* ---------- 長影片（關於頁）：先放縮圖，點了才載入播放器，手機比較快 ---------- */
+  var longBox = document.getElementById("long-videos");
+  if (longBox && DATA.longVideos) {
+    DATA.longVideos.forEach(function (v) {
+      var id = youtubeId(v.url);
+      if (!id) return;
+      var btn = el("button", { type: "button", className: "lite-yt", "aria-label": "播放：" + v.title }, [
+        el("img", { src: "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", alt: "", loading: "lazy" }),
+        el("span", { className: "play", "aria-hidden": "true", text: "▶" })
+      ]);
+      btn.addEventListener("click", function () {
+        var f = el("iframe", {
+          src: "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0",
+          title: v.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "", loading: "lazy"
+        });
+        btn.replaceWith(f);
+      });
+      longBox.appendChild(el("figure", { className: "video-item" }, [
+        el("div", { className: "video-frame" }, [btn]),
+        el("figcaption", {}, [el("span", { className: "y", text: String(v.year || "") }), document.createTextNode(v.title)])
+      ]));
+    });
+  }
+
+  /* ---------- 免費教學影片（課程頁） ---------- */
+  var tutBox = document.getElementById("tutorials");
+  if (tutBox && DATA.tutorials) {
+    DATA.tutorials.forEach(function (t, i) {
+      var id = youtubeId(t.url);
+      var a = el("a", { className: "tut-card", href: t.url, target: "_blank", rel: "noopener" }, [
+        el("img", { src: "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg", alt: "", loading: "lazy" }),
+        el("span", { className: "tag", text: String(i + 1).padStart(2, "0") + "｜" + t.level }),
+        el("span", { className: "title", text: t.title })
+      ]);
+      if (i >= 8) a.classList.add("is-more");
+      tutBox.appendChild(a);
+    });
+    var moreBtn = document.getElementById("tutorials-more");
+    if (moreBtn) {
+      if (DATA.tutorials.length <= 8) moreBtn.remove();
+      else {
+        moreBtn.textContent = "看全部 " + DATA.tutorials.length + " 支";
+        moreBtn.addEventListener("click", function () { tutBox.classList.add("show-all"); moreBtn.remove(); });
+      }
+    }
   }
 
   /* 作品頁：全部＋篩選 */
@@ -129,9 +180,9 @@
     var key = node.getAttribute("data-count");
     var works = DATA.works || [];
     var n = 0;
-    if (key === "commercial+ad") n = works.filter(function (w) { return w.category === "commercial" || w.category === "ad"; }).length;
-    else if (key === "media") n = works.filter(function (w) { return w.category === "media"; }).length;
-    if (n) node.textContent = key === "commercial+ad" ? Math.floor(n / 10) * 10 + "+" : String(n);
+    if (key === "brand+film") n = works.filter(function (w) { return w.category === "brand" || w.category === "film"; }).length;
+    else if (CATS[key]) n = works.filter(function (w) { return w.category === key; }).length;
+    if (n) node.textContent = n >= 20 ? Math.floor(n / 10) * 10 + "+" : String(n);
   });
 
   /* ---------- 手機選單 ---------- */
@@ -167,6 +218,11 @@
 
   /* ---------- 合作洽詢表單 ---------- */
   var form = document.getElementById("inquiry-form");
+  /* 從課程頁「團體邀約」點過來（contact.html#group）：合作類型直接選好 */
+  if (form && location.hash === "#group") {
+    var sel = form.elements.type;
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.value.indexOf("團體") > -1) sel.value = o.value; });
+  }
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();

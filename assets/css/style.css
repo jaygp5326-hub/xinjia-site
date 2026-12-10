@@ -276,3 +276,95 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* =========================================================
+   2026-12-10 新增：首頁入口、雙精選、故事、長影片、課程區塊、免費教學
+   ========================================================= */
+.block { display: flex; flex-direction: column; gap: 28px; }
+.section-aside { display: flex; flex-direction: column; gap: 10px; max-width: 26em; }
+
+/* 首頁三入口：品牌最大 */
+.entries { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); margin-top: calc(var(--section-gap) * -0.5); }
+.entry { display: flex; flex-direction: column; gap: 6px; padding: 24px 20px; text-decoration: none; min-height: 44px; border-left: 2px solid var(--line); }
+.entry:first-child { border-left: 0; }
+.entry .k { font-size: 13px; font-weight: 700; letter-spacing: .15em; color: var(--muted); }
+.entry .h { font-size: 19px; font-weight: 900; line-height: 1.4; }
+.entry .go { margin-top: auto; font-weight: 900; }
+.entry.primary { background: var(--navy); color: var(--white); }
+.entry.primary .k { color: var(--muted-dark); }
+.entry.primary .go { color: var(--accent-on-dark); }
+.entry:hover .h { text-decoration: underline; }
+@media (max-width: 760px) {
+  .entries { grid-template-columns: 1fr; }
+  .entry { border-left: 0; border-top: 1px solid #C9CCD1; padding: 18px 16px; }
+  .entry:first-child { border-top: 0; }
+}
+
+/* 關於：一句話＋故事 */
+.one-line { font-size: 19px; font-weight: 700; line-height: 1.6; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; border-top: 2px solid var(--line); padding-top: 40px; }
+.story-body { display: flex; flex-direction: column; gap: 16px; font-size: 17px; }
+.story-body strong { font-weight: 900; }
+@media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+
+/* 長影片：點縮圖才載入 YouTube */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.video-item { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.video-item figcaption { font-weight: 900; font-size: 17px; display: flex; gap: 12px; align-items: baseline; }
+.video-item figcaption .y { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 22px; color: var(--accent); }
+.video-frame { position: relative; aspect-ratio: 16 / 9; background: var(--navy-2); }
+.video-frame iframe, .lite-yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lite-yt { padding: 0; cursor: pointer; background: var(--navy-2); }
+.lite-yt img { width: 100%; height: 100%; object-fit: cover; }
+.lite-yt .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; display: grid; place-items: center; background: rgba(14,26,43,.85); color: var(--white); font-size: 20px; border: 2px solid var(--white); }
+
+/* 課程：四個入口卡 */
+.course-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.pick { background: var(--white); border-top: 6px solid var(--navy); padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; min-height: 44px; }
+.pick .no { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 36px; line-height: 1; }
+.pick .k { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+.pick .h { font-size: 22px; font-weight: 900; line-height: 1.35; }
+.pick .d { color: var(--muted); font-size: 15px; }
+.pick .go { margin-top: auto; padding-top: 8px; font-weight: 900; color: var(--ink); }
+.pick.dark { background: var(--navy); color: var(--white); border-top-color: var(--accent); }
+.pick.dark .k, .pick.dark .d { color: var(--muted-dark); }
+.pick.dark .go { color: var(--accent-on-dark); }
+.pick:hover .h { text-decoration: underline; }
+
+/* 課程：團體邀約 */
+.group-box { background: var(--navy); color: var(--white); padding: 40px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; justify-content: space-between; }
+.group-box > div:first-child { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; }
+.group-box .lead { color: var(--white); }
+.group-past { font-size: 14px; color: var(--muted-dark); }
+
+/* 課程：詳細介紹 */
+.course-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px 40px; border-top: 2px solid var(--line); padding-top: 32px; scroll-margin-top: 80px; }
+.cd-head { display: flex; flex-direction: column; gap: 8px; }
+.cd-head .no { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 56px; line-height: 1; color: var(--accent); }
+.cd-body { display: flex; flex-direction: column; gap: 20px; font-size: 17px; }
+.cd-info { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0; }
+.cd-info dt { font-weight: 900; font-size: 15px; }
+.cd-info dd { margin: 0; }
+@media (max-width: 760px) { .course-detail { grid-template-columns: 1fr; } }
+.course-detail + .course-detail { margin-top: calc(var(--section-gap) * -0.5); }
+
+/* 免費教學影片 */
+.tut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 20px 12px; }
+@media (min-width: 768px) { .tut-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; } }
+.tut-card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+.tut-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--navy-2); margin-bottom: 6px; }
+.tut-card .tag { font-size: 12px; font-weight: 700; letter-spacing: .15em; color: var(--muted); }
+.tut-card .title { font-weight: 900; font-size: 16px; line-height: 1.4; }
+.tut-card:hover .title { text-decoration: underline; }
+.tut-grid .tut-card.is-more { display: none; }
+.tut-grid.show-all .tut-card.is-more { display: flex; }
+#tutorials-more { align-self: flex-start; }
+.faq-a { padding-bottom: 16px; }
+
+/* 首頁雙精選：3 張並排，直式比例（IG Reels 也好看） */
+.works-grid.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.works-grid.trio .work-card { aspect-ratio: 4 / 5; min-height: 0; }
+@media (max-width: 760px) {
+  .works-grid.trio { grid-template-columns: minmax(0, 1fr); }
+  .works-grid.trio .work-card { aspect-ratio: 16 / 10; }
+}

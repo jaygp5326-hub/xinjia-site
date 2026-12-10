@@ -7,7 +7,8 @@
      url       連結（YouTube 會自動抓縮圖；IG 和其他網站顯示文字卡）
      thumb     （選填）自訂縮圖路徑，例如 "images/works/hoka.jpg"，會蓋過自動縮圖
      role      （選填）你在這個案子的角色，例如「動作指導」
-     featured  （選填）true = 出現在首頁「精選作品」，建議只選 4 個
+     featured  （選填）true = 首頁「作品精選」，選 3 個
+     featuredBrand （選填）true = 首頁「品牌合作精選」，選 3 個
    ========================================================= */
 
 window.SITE_DATA = {
@@ -17,46 +18,50 @@ window.SITE_DATA = {
     email: "jay.gp5326@gmail.com",
     instagram: "https://www.instagram.com/xinjia.pk/",
     line: "https://line.me/ti/p/pc4E0de1wx",
-    youtubeMain: "https://www.youtube.com/@w.s_watchstep",      // 待確認：要不要放
+    youtubeMain: "https://www.youtube.com/@w.s_watchstep",      // 小心台階：免費教學系列
     youtubeShorts: "https://www.youtube.com/@王信傑Parkour"      // 待確認：網址是否正確
   },
 
-  /* 作品分類：key 對應下面 works 的 category */
+  /* 作品分類：依「對方請我做什麼」分。key 對應下面 works 的 category
+     brand    品牌找我拍的：廣告、形象片、社群業配
+     film     MV、短片、節目裡的演出或動作指導（role 寫角色）
+     show     現場表演
+     media    節目、新聞、採訪
+     creative 自己企劃拍攝的作品、短片比賽 */
   categories: {
-    commercial: "商業拍攝",
-    ad: "商品廣告",
-    media: "節目採訪",
+    brand: "品牌合作",
+    film: "影視・動作指導",
     show: "跑酷表演",
+    media: "節目採訪",
     creative: "個人創作"
   },
 
+  /* 精選：featuredBrand = 首頁「品牌合作精選」3 個；featured = 首頁「作品精選」3 個 */
   works: [
-    /* ---------- 商業拍攝 ---------- */
-    { year: 2026, category: "commercial", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y", featured: true },
-    { year: 2026, category: "commercial", title: "汐止跑酷公園 安全介紹", url: "https://www.youtube.com/watch?v=TusZK2Rnib0" },
-    { year: 2025, category: "commercial", title: "Horizens 熊熊去哪兒 冒險篇", url: "https://www.youtube.com/watch?v=a_3EpXZ-IRg" },
-    { year: 2023, category: "commercial", title: "Dcard Taiwan《兔人》", url: "https://www.youtube.com/watch?v=EYzOijTgbuA", featured: true },
-    { year: 2023, category: "commercial", title: "火把音樂〈奪回這世代〉MV", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w" },
-    { year: 2023, category: "commercial", title: "高彈球 魔術方塊版", url: "https://www.youtube.com/watch?v=OtJaHFuEz4o" },
-    { year: 2023, category: "commercial", title: "Horizons｜Surrounded by Horizons", url: "https://www.youtube.com/watch?v=qTAYus33PQk" },
-    { year: 2023, category: "commercial", title: "葉式特工 活屍樂園", url: "https://www.youtube.com/watch?v=Aj7P13k_nso" },
-    { year: 2022, category: "commercial", title: "Hoka Challenger 7 越野跑鞋", url: "https://www.outsiders.com.tw/post/20084" },
-    { year: 2022, category: "commercial", title: "非常G車 越野電動自行車", url: "https://www.youtube.com/watch?v=fte3F1VQPOQ" },
-    { year: 2022, category: "commercial", title: "1Percent_me 形象影片", url: "https://www.youtube.com/watch?v=Llq4PM_Y0CQ" },
-    { year: 2022, category: "commercial", title: "藍光盾 電競霧面保護貼", url: "https://www.youtube.com/watch?v=Qyp1xYGT1b0" },
-    { year: 2022, category: "commercial", title: "Tumaz Apparel 都會長褲", url: "https://www.youtube.com/watch?v=g4PjPm6A1Z4" },
+    /* ---------- 品牌合作 ---------- */
+    { year: 2025, category: "brand", title: "藍光盾 手機保護貼", role: "社群短影音", url: "https://www.instagram.com/reel/DLuu88ax6W1/", featuredBrand: true },
+    { year: 2024, category: "brand", title: "果果能量 蛋白能量飲", role: "社群短影音", url: "https://www.instagram.com/reel/C8J2Kf5PR1l/", featuredBrand: true },
+    { year: 2022, category: "brand", title: "Tumaz Apparel 都會長褲", role: "廣告演出", url: "https://www.youtube.com/watch?v=g4PjPm6A1Z4", featuredBrand: true },
+    { year: 2026, category: "brand", title: "汐止跑酷公園 安全介紹", url: "https://www.youtube.com/watch?v=TusZK2Rnib0" },
+    { year: 2025, category: "brand", title: "Horizens 熊熊去哪兒 冒險篇", url: "https://www.youtube.com/watch?v=a_3EpXZ-IRg" },
+    { year: 2024, category: "brand", title: "T-Rex Ultra 軍規 GPS 運動手錶", role: "社群短影音", url: "https://www.instagram.com/p/C01Gd59PUQy/" },
+    { year: 2024, category: "brand", title: "VOUX Reboot 甦活機能系列", role: "社群短影音", url: "https://www.instagram.com/reel/C4c2DG-vWtj/" },
+    { year: 2024, category: "brand", title: "Pisooka X 肌肉放鬆迷你按摩槍", role: "社群短影音", url: "https://www.instagram.com/reel/C5DlvZVvCVL/" },
+    { year: 2023, category: "brand", title: "Dcard Taiwan《兔人》", url: "https://www.youtube.com/watch?v=EYzOijTgbuA" },
+    { year: 2023, category: "brand", title: "高彈球 魔術方塊版", url: "https://www.youtube.com/watch?v=OtJaHFuEz4o" },
+    { year: 2023, category: "brand", title: "Horizons｜Surrounded by Horizons", url: "https://www.youtube.com/watch?v=qTAYus33PQk" },
+    { year: 2022, category: "brand", title: "Hoka Challenger 7 越野跑鞋", url: "https://www.outsiders.com.tw/post/20084" },
+    { year: 2022, category: "brand", title: "非常G車 越野電動自行車", url: "https://www.youtube.com/watch?v=fte3F1VQPOQ" },
+    { year: 2022, category: "brand", title: "1Percent_me 形象影片", url: "https://www.youtube.com/watch?v=Llq4PM_Y0CQ" },
+    { year: 2022, category: "brand", title: "藍光盾 電競霧面保護貼", url: "https://www.youtube.com/watch?v=Qyp1xYGT1b0" },
 
-    /* ---------- 商品廣告 ---------- */
-    { year: 2025, category: "ad", title: "藍光盾 手機保護貼", url: "https://www.instagram.com/reel/DLuu88ax6W1/" },
-    { year: 2025, category: "ad", title: "Lexus MY Film 短影片比賽", url: "https://www.instagram.com/reel/DJwPsmZT5ft/" },
-    { year: 2024, category: "ad", title: "T-Rex Ultra 軍規 GPS 運動手錶", url: "https://www.instagram.com/p/C01Gd59PUQy/" },
-    { year: 2024, category: "ad", title: "VOUX Reboot 甦活機能系列", url: "https://www.instagram.com/reel/C4c2DG-vWtj/" },
-    { year: 2024, category: "ad", title: "Pisooka X 肌肉放鬆迷你按摩槍", url: "https://www.instagram.com/reel/C5DlvZVvCVL/" },
-    { year: 2024, category: "ad", title: "果果能量 蛋白能量飲", url: "https://www.instagram.com/reel/C8J2Kf5PR1l/" },
-    { year: 2024, category: "ad", title: "Lexus MY Film 短影片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/" },
+    /* ---------- 影視・動作指導 ---------- */
+    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y" },
+    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w" },
+    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso" },
 
     /* ---------- 節目採訪 ---------- */
-    { year: 2026, category: "media", title: "客家電視台《自學，學到哪裡去》", url: "https://www.youtube.com/watch?v=s_96WbxhQd8", featured: true },
+    { year: 2026, category: "media", title: "客家電視台《自學，學到哪裡去》", url: "https://www.youtube.com/watch?v=s_96WbxhQd8" },
     { year: 2025, category: "media", title: "台灣體能王", url: "https://www.youtube.com/watch?v=O-tVEHVzv4U" },
     { year: 2025, category: "media", title: "即新聞 人物專訪", url: "https://www.facebook.com/share/v/16isDe59CP/" },
     { year: 2025, category: "media", title: "用力生活人物誌", url: "https://www.instagram.com/p/DODh1vLk6Sx/" },
@@ -75,7 +80,11 @@ window.SITE_DATA = {
     { year: 2022, category: "show", title: "白晝之夜 跑酷工人命", url: "https://www.instagram.com/p/CjMolJ-L1Xq/" },
 
     /* ---------- 個人創作 ---------- */
-    { year: 2024, category: "creative", title: "MFA HONG KONG", url: "https://www.youtube.com/watch?v=1qkXNkKAqLY", featured: true },
+    { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE", featured: true },
+    { year: 2024, category: "creative", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/", featured: true },
+    { year: 2024, category: "creative", title: "My 2024 Parkour 年度回顧", role: "企劃・剪輯", url: "https://www.instagram.com/p/DEM3-vCzi7_/", featured: true },
+    { year: 2025, category: "creative", title: "Lexus MY Film 短影片比賽", role: "短片比賽", url: "https://www.instagram.com/reel/DJwPsmZT5ft/" },
+    { year: 2024, category: "creative", title: "MFA HONG KONG", url: "https://www.youtube.com/watch?v=1qkXNkKAqLY" },
     { year: 2024, category: "creative", title: "Red Bull 超越極限", url: "https://www.instagram.com/p/DBu6C1Uz0Z_/" },
     { year: 2024, category: "creative", title: "MFA Drop Out Project", url: "https://www.youtube.com/watch?v=c2OVQf1ipSQ" },
     { year: 2024, category: "creative", title: "MFA 台中跑酷", url: "https://www.youtube.com/watch?v=VPePlg5FJ08" },
@@ -84,6 +93,42 @@ window.SITE_DATA = {
     { year: 2022, category: "creative", title: "NIGHTMOVERS 夜行者 萬聖節跑酷", url: "https://www.youtube.com/watch?v=pktxWTikPm0" },
     { year: 2022, category: "creative", title: "貓抓獵人 cathunter & flowkiller", url: "https://www.youtube.com/watch?v=1M1peeWGPqM" }
   ],
+
+  /* 跑酷長影片（關於頁）：想加就在這裡多一行，只支援 YouTube */
+  longVideos: [
+    { year: 2026, title: "跑酷形象影片", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },
+    { year: 2024, title: "MFA HONG KONG", url: "https://www.youtube.com/watch?v=1qkXNkKAqLY" },
+    { year: 2024, title: "MFA Drop Out Project", url: "https://www.youtube.com/watch?v=c2OVQf1ipSQ" },
+    { year: 2023, title: "小心台階 台灣九份跑酷", url: "https://www.youtube.com/watch?v=lmdfbdP8YdM" }
+  ],
+
+  /* 免費教學影片（課程頁）：YouTube「小心台階」頻道【跑酷教學系列】，照學習順序排 */
+  tutorials: [
+    { level: "入門", title: "跑酷新手的第一堂課", url: "https://www.youtube.com/watch?v=sisDNXm8HGk" },
+    { level: "入門", title: "四足運行", url: "https://www.youtube.com/watch?v=uswqTm86DCI" },
+    { level: "入門", title: "護身", url: "https://www.youtube.com/watch?v=tb_ZL_uDIco" },
+    { level: "入門", title: "後滾翻", url: "https://www.youtube.com/watch?v=1-Dog8oazEw" },
+    { level: "入門", title: "欄杆平衡", url: "https://www.youtube.com/watch?v=rP1VfKfKcN4" },
+    { level: "跳躍", title: "精準跳", url: "https://www.youtube.com/watch?v=AFWA8EOInUU" },
+    { level: "跳躍", title: "助跑精準跳", url: "https://www.youtube.com/watch?v=vYe_xDi2LHo" },
+    { level: "跳躍", title: "精準突破", url: "https://www.youtube.com/watch?v=r2q1yYOteoU" },
+    { level: "撐躍", title: "安全撐躍", url: "https://www.youtube.com/watch?v=sPKzaTIvp3Y" },
+    { level: "撐躍", title: "快速撐躍", url: "https://www.youtube.com/watch?v=vBc3xtjSfkg" },
+    { level: "撐躍", title: "懶人撐躍", url: "https://www.youtube.com/watch?v=O-v0RHz-3bc" },
+    { level: "撐躍", title: "踩牆撐躍", url: "https://www.youtube.com/watch?v=uE8YumGc-MA" },
+    { level: "撐躍", title: "金剛撐躍", url: "https://www.youtube.com/watch?v=Ecp1FbTOTs4" },
+    { level: "撐躍", title: "Dash", url: "https://www.youtube.com/watch?v=aaocYr-pkJ0" },
+    { level: "撐躍", title: "KASH", url: "https://www.youtube.com/watch?v=mE6_dEQsWL8" },
+    { level: "撐躍", title: "Monkey", url: "https://www.youtube.com/watch?v=FhzSm4oHcFA" },
+    { level: "欄杆・牆", title: "Underbar", url: "https://www.youtube.com/watch?v=87oTjhIKYEk" },
+    { level: "欄杆・牆", title: "Splat", url: "https://www.youtube.com/watch?v=-TV8ly52260" },
+    { level: "欄杆・牆", title: "Tic Tac", url: "https://www.youtube.com/watch?v=89mka8fCpGc" },
+    { level: "欄杆・牆", title: "Wall run", url: "https://www.youtube.com/watch?v=5JM_FcZosVY" },
+    { level: "翻轉", title: "側手翻", url: "https://www.youtube.com/watch?v=8mUQZ4EukHk" },
+    { level: "翻轉", title: "Reverse", url: "https://www.youtube.com/watch?v=BZsAiQK0vaQ" },
+    { level: "翻轉", title: "Palmspin", url: "https://www.youtube.com/watch?v=QDEVL28aXQQ" }
+  ],
+  tutorialsChannel: "https://www.youtube.com/@w.s_watchstep/search?query=%E8%B7%91%E9%85%B7%E6%95%99%E5%AD%B8%E7%B3%BB%E5%88%97",
 
   /* 比賽成績與重要經歷（關於頁、首頁戰績條） */
   results: [

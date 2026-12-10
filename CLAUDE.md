@@ -46,15 +46,23 @@
 ├── contact.html      合作洽詢：合作項目、流程、需求表單、聯絡方式
 ├── assets/
 │   ├── css/style.css 全站樣式，所有顏色字體在 :root
-│   └── js/
-│       ├── data.js   全站內容資料（作品、成績、教學經歷、聯絡方式）
-│       └── main.js   選單、產生作品卡與清單、篩選、表單、複製 Email
+│   ├── js/
+│   │   ├── data.js   全站內容資料（作品、成績、教學經歷、聯絡方式）
+│   │   └── main.js   選單、產生作品卡與清單、篩選、表單、複製 Email
+│   └── fx/           動效（2026-12-09 定案）：fx.js＋fx.css
+│                     首頁 Hero 大標衝刺進場＋背景速度線；作品頁桌機橫向長廊
 ├── images/           照片（說明見 images/README.md）
 └── CLAUDE.md
 ```
 
 - **內容改 data.js，樣式改 style.css，不要把資料寫死在 HTML。**
+- 2026-12-10 改版：作品分類改成「對方請我做什麼」：brand 品牌合作／film 影視・動作指導（MV 動作指導放這，role 寫角色）／show 跑酷表演／media 節目採訪／creative 個人創作。
+  首頁有兩組精選：`featuredBrand: true`（品牌合作精選 3 個）、`featured: true`（作品精選 3 個）。
+  data.js 另有 `longVideos`（關於頁長影片，點了才載入 YouTube）、`tutorials`（課程頁免費教學）。
+  課程頁：4 張入口卡 → 同頁詳細介紹（#kids #adult-private #adult-basic #workshop）＋團體邀約（按鈕到 contact.html#group，表單自動選「團體課程」）。
+  網站只做中文，不做英文版；英文大標只是設計。
 - 頁首和頁尾在 5 個 HTML 裡各有一份，改的時候 5 頁要一起改。
+- 動效用 GSAP 3.13（CDN，免費），只載入在 index.html 和 works.html。用 `<body data-fx="hero">`／`data-fx="works"` 開關。使用者關閉動畫時自動停用。已取消的方案：捲動路線線條、3D 方塊（手機效能差），不要加回來。
 - YouTube 作品會自動抓縮圖（i.ytimg.com）。IG、FB 作品沒有縮圖，顯示來源文字卡；要好看就在 data.js 加 `thumb`。
 
 ## 6. 設計規則（風格：運動雜誌）
@@ -81,7 +89,8 @@
 ## 7. 內容規則
 
 - **不要編造任何數字、成績、合作品牌、引言。** 只用 data.js 和本文件裡的資料。不確定就寫 `[待填]` 並列進第 9 節。
-- 數字「20+ 商業拍攝與廣告」「9 次媒體」由 main.js 從 data.js 自動計算，新增作品後會自己更新。
+- 數字「18 支品牌與影視作品」「9 次媒體」由 main.js 從 data.js 自動計算（brand＋film、media），新增作品後會自己更新；滿 20 會顯示成「20+」。
+- 「32萬 單支 Reels 最高瀏覽」來自 IG 洞察報告（2026-12-08，跑酷世界盃 Part 2），有更高的再手動改 index.html 和 about.html。
 - 「3 座國際賽獎牌」＝新加坡 LCG 盃冠軍、韓國 Way to the Top 亞軍、跑酷亞洲盃速度賽亞軍。之後有新成績要手動改 index.html 和 about.html。
 - 贊助方案 A／B／C **不在網站上公開價格**，只寫「來信索取提案」。
 - 小孩課和機構課**不寫價格**（主人說這些不調價，也不需要公開比價）。
