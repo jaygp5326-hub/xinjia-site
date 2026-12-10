@@ -46,15 +46,18 @@
 ├── contact.html      合作洽詢：合作項目、流程、需求表單、聯絡方式
 ├── assets/
 │   ├── css/style.css 全站樣式，所有顏色字體在 :root
-│   └── js/
-│       ├── data.js   全站內容資料（作品、成績、教學經歷、聯絡方式）
-│       └── main.js   選單、產生作品卡與清單、篩選、表單、複製 Email
+│   ├── js/
+│   │   ├── data.js   全站內容資料（作品、成績、教學經歷、聯絡方式）
+│   │   └── main.js   選單、產生作品卡與清單、篩選、表單、複製 Email
+│   └── fx/           動效（2026-12-09 定案）：fx.js＋fx.css
+│                     首頁 Hero 大標衝刺進場＋背景速度線；作品頁桌機橫向長廊
 ├── images/           照片（說明見 images/README.md）
 └── CLAUDE.md
 ```
 
 - **內容改 data.js，樣式改 style.css，不要把資料寫死在 HTML。**
 - 頁首和頁尾在 5 個 HTML 裡各有一份，改的時候 5 頁要一起改。
+- 動效用 GSAP 3.13（CDN，免費），只載入在 index.html 和 works.html。用 `<body data-fx="hero">`／`data-fx="works"` 開關。使用者關閉動畫時自動停用。已取消的方案：捲動路線線條、3D 方塊（手機效能差），不要加回來。
 - YouTube 作品會自動抓縮圖（i.ytimg.com）。IG、FB 作品沒有縮圖，顯示來源文字卡；要好看就在 data.js 加 `thumb`。
 
 ## 6. 設計規則（風格：運動雜誌）

@@ -15,8 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/fx/fx.css">
 </head>
-<body data-page="home">
+<body data-page="home" data-fx="hero">
 <a class="skip-link" href="#main">跳到內容</a>
 
 <!-- ========== 頁首（每頁相同，改的話 5 頁都要改） ========== -->
@@ -128,5 +129,10 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
+<!-- 動效：GSAP（免費，CDN）＋ assets/fx/fx.js -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/fx/fx.js"></script>
 </body>
 </html>
