@@ -94,6 +94,10 @@ window.SITE_DATA = {
     { year: 2022, category: "creative", title: "貓抓獵人 cathunter & flowkiller", url: "https://www.youtube.com/watch?v=1M1peeWGPqM" }
   ],
 
+  /* 照片牆：照片放 images/photos/，每張 200KB 以內。前 6 張會出現在首頁
+     { src: "images/photos/01.jpg", alt: "照片內容說明", caption: "（選填）地點或活動" } */
+  photos: [],
+
   /* 跑酷長影片（關於頁）：想加就在這裡多一行，只支援 YouTube */
   longVideos: [
     { year: 2026, title: "跑酷形象影片", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },

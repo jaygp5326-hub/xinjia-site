@@ -13,9 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/fx/fx.css">
 </head>
-<body data-page="works" data-fx="works">
+<body data-page="works">
 <a class="skip-link" href="#main">跳到內容</a>
 
 <header class="site-header">
@@ -35,7 +34,7 @@
   <div class="wrap">
     <p class="eyebrow">作品集</p>
     <h1 class="display">Works</h1>
-    <p class="lead">品牌合作、影視與動作指導、表演、節目採訪和個人創作。點卡片看原始影片。</p>
+    <p class="lead">品牌合作、影視與動作指導、表演、節目採訪和個人創作。點卡片看影片。</p>
   </div>
 </section>
 
@@ -43,25 +42,27 @@
   <!-- 篩選按鈕和作品卡由 main.js 依 data.js 自動產生 -->
   <div class="filters" id="works-filters" role="group" aria-label="作品分類"></div>
   <div class="works-grid" id="works-grid"></div>
+  <div class="photo-grid wall" id="photo-wall" hidden></div>
   <noscript><p>這一頁需要開啟 JavaScript 才能顯示作品。</p></noscript>
 </main>
 
 <footer class="site-footer on-dark">
   <div class="wrap">
     <div class="footer-top">
-      <p class="display">Let's<br>work</p>
+      <h2 class="section-title-zh">聯絡方式</h2>
       <div class="btn-row">
         <a class="btn btn-primary" href="contact.html">合作洽詢</a>
         <a class="btn btn-ghost" href="courses.html">看課程</a>
       </div>
     </div>
-    <div class="footer-links">
-      <a href="mailto:jay.gp5326@gmail.com">jay.gp5326@gmail.com</a>
-      <a href="https://www.instagram.com/xinjia.pk/" target="_blank" rel="noopener">Instagram @xinjia.pk</a>
-      <a href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener">LINE</a>
-      <a href="https://www.youtube.com/@王信傑Parkour" target="_blank" rel="noopener">YouTube Shorts</a>
-      <a href="https://www.youtube.com/@w.s_watchstep" target="_blank" rel="noopener">YouTube</a>
+    <div class="footer-icons">
+      <a class="icon-link" href="mailto:jay.gp5326@gmail.com" aria-label="寄 Email：jay.gp5326@gmail.com" title="寄 Email：jay.gp5326@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Email</span></a>
+      <a class="icon-link" href="https://www.instagram.com/xinjia.pk/" target="_blank" rel="noopener" aria-label="Instagram @xinjia.pk" title="Instagram @xinjia.pk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>IG</span></a>
+      <a class="icon-link" href="https://www.youtube.com/@王信傑Parkour" target="_blank" rel="noopener" aria-label="YouTube @王信傑Parkour" title="YouTube @王信傑Parkour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1.4-2.8-3-3C16.6 5 12 5 12 5s-4.6 0-7 .2c-1.6.2-2.8 1.4-3 3C1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1.4 2.8 3 3 2.4.2 7 .2 7 .2s4.6 0 7-.2c1.6-.2 2.8-1.4 3-3 .2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8z" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="var(--navy)"/></svg><span>YouTube</span></a>
+      <a class="icon-link" href="https://www.youtube.com/@w.s_watchstep" target="_blank" rel="noopener" aria-label="YouTube 小心台階（跑酷教學）" title="YouTube 小心台階（跑酷教學）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1.4-2.8-3-3C16.6 5 12 5 12 5s-4.6 0-7 .2c-1.6.2-2.8 1.4-3 3C1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1.4 2.8 3 3 2.4.2 7 .2 7 .2s4.6 0 7-.2c1.6-.2 2.8-1.4 3-3 .2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8z" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="var(--navy)"/></svg><span>教學影片</span></a>
+      <a class="icon-link" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener" aria-label="加 LINE 好友" title="加 LINE 好友"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/><text x="12" y="13.3" text-anchor="middle" font-size="5.6" font-weight="900" font-family="Arial, sans-serif" fill="var(--navy)">LINE</text></svg><span>LINE</span></a>
     </div>
+    <p class="footer-mail">jay.gp5326@gmail.com</p>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> 王信傑 Xinjia Wang</span>
       <span>中華民國跑酷協會理事長</span>
@@ -71,10 +72,5 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
-<!-- 動效：GSAP（免費，CDN）＋ assets/fx/fx.js -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="assets/fx/fx.js"></script>
 </body>
 </html>
