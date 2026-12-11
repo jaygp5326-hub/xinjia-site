@@ -271,7 +271,6 @@ main { padding-bottom: 24px; }
 .titles li.hl, .hl { color: var(--y); }
 
 /* ---------- 2026-12-11 第三輪 ---------- */
-.logo span { margin-left: 10px; font-size: 13px; font-weight: 500; color: var(--g); letter-spacing: .02em; }
 .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .course-grid { grid-template-columns: 1fr; } }
 .course { background: var(--card); border-top: 5px solid var(--y); padding: 28px; scroll-margin-top: 80px; display: flex; flex-direction: column; }
@@ -279,10 +278,23 @@ main { padding-bottom: 24px; }
 .course > p { color: #D0D0D0; margin-top: 8px; }
 .course .cd-info { flex: 1; align-content: start; }
 .course .btn { align-self: flex-start; }
-.teach-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 28px 32px; }
-.teach-group h3 { font-size: 18px; font-weight: 900; color: var(--y); margin-bottom: 8px; }
+.teach-groups { columns: 2; column-gap: 24px; }
+@media (max-width: 760px) { .teach-groups { columns: 1; } }
+.teach-group { break-inside: avoid; margin: 0 0 24px; background: var(--card); border-top: 5px solid var(--y); padding: 22px 24px 14px; }
+.teach-group h3 { font-size: 20px; font-weight: 900; color: var(--y); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .teach-group ul { list-style: none; margin: 0; padding: 0; }
-.teach-group li { padding: 7px 0; font-size: 15px; }
+.teach-group li { position: relative; padding: 10px 0 10px 20px; font-size: 15px; border-bottom: 1px solid var(--line); }
+.teach-group li:last-child { border-bottom: 0; }
+.teach-group li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; background: var(--y); }
 .teach-group a { text-underline-offset: 4px; }
 .cta-head .cta-line { color: var(--y); font-size: clamp(24px, 3vw, 32px); font-weight: 900; margin-top: 18px; }
 .cta-head .cta-line + p { margin-top: 6px; }
+
+/* 2026-12-11 第四輪 */
+.course .fit { order: -1; margin: 0 0 6px; color: var(--y); font-size: 14px; font-weight: 700; }
+.group-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; }
+@media (max-width: 760px) { .group-box { grid-template-columns: 1fr; } }
+.gb-mail { display: flex; flex-direction: column; gap: 4px; padding: 20px 28px; background: var(--y); color: #000; text-decoration: none; min-height: 44px; }
+.gb-mail span { font-size: 14px; font-weight: 700; }
+.gb-mail b { font-size: clamp(17px, 2vw, 21px); font-weight: 900; word-break: break-all; }
+.gb-mail:hover, .gb-mail:focus-visible { background: #fff; }

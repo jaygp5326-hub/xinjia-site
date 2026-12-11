@@ -123,7 +123,9 @@
   function renderPhotos(box, list) {
     box.innerHTML = "";
     list.forEach(function (ph) {
-      var fig = el("figure", { className: "photo" }, [el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" })]);
+      var img = el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" });
+      if (ph.pos) img.style.objectPosition = ph.pos;
+      var fig = el("figure", { className: "photo" }, [img]);
       box.appendChild(fig);
     });
   }
