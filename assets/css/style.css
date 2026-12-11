@@ -341,3 +341,6 @@ main { padding-bottom: 24px; }
 .course, .svc article { background: #202020; }
 /* 手機封面：高度跟著寬度算（不用螢幕高度），IG／LINE 內建瀏覽器滑動時不會跳 */
 @media (max-width: 700px) { .hero { height: auto; min-height: 0; aspect-ratio: 3 / 4; } }
+/* 手機封面寫死高度，並關掉頁面頂端的回彈拉伸 */
+@media (max-width: 700px) { .hero { height: 520px; aspect-ratio: auto; } }
+html, body { overscroll-behavior-y: none; }
