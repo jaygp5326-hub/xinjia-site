@@ -54,13 +54,13 @@ h1, h2, h3 { text-wrap: balance; }
 .hero { height: min(88vh, 760px); min-height: 520px; display: flex; align-items: flex-end; background: linear-gradient(to top, #000 4%, rgba(0,0,0,0) 55%), url(../../images/hero.jpg) 62% 40% / cover; }
 .hero-in { width: 100%; padding-bottom: 30px; }
 .hero h1 { font-size: clamp(30px, 3.6vw, 40px); font-weight: 900; line-height: 1.15; }
-.hero h1::after { content: ""; display: block; width: 56px; height: 5px; background: var(--y); margin-top: 12px; }
-.hero .tagline { margin-top: 14px; font-size: clamp(15px, 1.6vw, 18px); color: #E6E6E6; }
+.hero .tagline::after { content: ""; display: block; width: 56px; height: 5px; background: var(--y); margin-top: 14px; }
+.hero .tagline { margin-top: 8px; font-size: clamp(15px, 1.6vw, 18px); color: #E6E6E6; }
 @media (max-width: 700px) { .hero { background-position: 58% 50%; height: 72vh; } }
 
 /* ---------- 內頁標題（小） ---------- */
 .page-head { padding: 40px 0 8px; }
-.page-head h1 { font-size: clamp(26px, 3vw, 32px); font-weight: 900; line-height: 1.2; }
+.page-head h1 { font-size: clamp(30px, 3.6vw, 38px); font-weight: 900; line-height: 1.2; }
 .page-head h1::after { content: ""; display: block; width: 48px; height: 4px; background: var(--y); margin-top: 10px; }
 .page-head p { color: var(--g); margin-top: 14px; max-width: 40em; }
 
@@ -139,25 +139,20 @@ main { padding-bottom: 24px; }
 .about-top .one { margin-top: 8px; font-weight: 700; }
 .about-top p + p { margin-top: 14px; }
 .about-top .body { color: #D6D6D6; }
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.facts div { padding: 14px 0; }
-.facts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
-.facts dt { font-size: 13px; color: var(--g); }
-.facts dd { margin: 2px 0 0; font-size: clamp(19px, 2vw, 22px); font-weight: 900; white-space: nowrap; }
-.facts dd small { font-size: 14px; font-weight: 500; color: var(--g); margin-left: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.facts div { display: flex; align-items: baseline; gap: 6px; padding: 6px 12px; background: var(--card); }
+.facts dt { font-size: 12px; color: var(--g); }
+.facts dd { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .quote { margin-top: 22px; padding-left: 16px; border-left: 4px solid var(--y); font-size: clamp(19px, 2.2vw, 23px); font-weight: 900; line-height: 1.5; }
 @media (max-width: 760px) {
   .about-top { grid-template-columns: 1fr; }
   .about-pic { aspect-ratio: 4 / 3; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-  .facts div:nth-child(4) { border-top: 1px solid var(--line); }
 }
 .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .roles { grid-template-columns: 1fr; } }
-.roles div { background: var(--card); padding: 22px; border-top: 5px solid var(--y); }
+.roles div { background: var(--card); padding: 14px 18px; border-top: 5px solid var(--y); }
 .roles h3 { font-size: 19px; font-weight: 900; line-height: 1.4; }
-.roles p { color: var(--g); margin-top: 6px; }
+.roles p { color: var(--g); margin-top: 2px; font-size: 15px; }
 
 /* ---------- 清單（比賽成績、教學經歷，main.js 產生） ---------- */
 .list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -168,7 +163,7 @@ main { padding-bottom: 24px; }
 .list .y { font-weight: 900; color: var(--y); }
 .list li:not(.new-year) .y { visibility: hidden; }
 .list .t { font-size: 17px; font-weight: 700; }
-.list .p { font-size: clamp(18px, 2vw, 21px); font-weight: 900; white-space: nowrap; }
+.list .p { font-size: 17px; font-weight: 900; white-space: nowrap; }
 .list .row.hl .p { color: var(--y); }
 .list a.row:hover .t { text-decoration: underline; }
 @media (max-width: 560px) { .list .row { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; } .list .t { font-size: 15px; } }
@@ -272,3 +267,4 @@ main { padding-bottom: 24px; }
 .ic:hover { color: var(--y); }
 .ic:hover .line-text { fill: var(--k); }
 .cp { width: 100%; font-size: 13px; color: var(--g); }
+@media (max-width: 700px) { .pc-br { display: none; } }
