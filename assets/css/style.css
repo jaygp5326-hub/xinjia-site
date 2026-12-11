@@ -339,3 +339,5 @@ main { padding-bottom: 24px; }
 }
 /* 課程卡、合作項目卡亮一點 */
 .course, .svc article { background: #202020; }
+/* 手機封面：高度跟著寬度算（不用螢幕高度），IG／LINE 內建瀏覽器滑動時不會跳 */
+@media (max-width: 700px) { .hero { height: auto; min-height: 0; aspect-ratio: 3 / 4; } }
