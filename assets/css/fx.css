@@ -1,0 +1,79 @@
+/* =========================================================
+   動態效果（開關在 assets/js/fx.js 最上面）
+   每段用 .fx-編號 開頭；某個效果不要，在 fx.js 的 OFF 寫編號即可。
+   手機開「減少動態」時，style.css 會把動畫全部停掉。
+   ========================================================= */
+
+/* 1 名字逐字浮現 */
+.fx-1 .hero h1 .fx1-c { display: inline-block; opacity: 0; transform: translateY(.5em); animation: fx1 .6s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes fx1 { to { opacity: 1; transform: none; } }
+
+/* 12 打字機標語 */
+.fx-12 .hero .tagline { position: relative; }
+.fx-12 .hero .fx12-ghost { visibility: hidden; }
+.fx-12 .hero .fx12-live { position: absolute; left: 0; top: 0; right: 0; }
+.fx-12 .hero .fx12-cur { display: inline-block; width: 3px; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: var(--y); animation: fx12 .8s steps(1) infinite; }
+.fx-12 .hero .tagline.fx12-done .fx12-cur { display: none; }
+@keyframes fx12 { 50% { opacity: 0; } }
+
+/* 16 大圖慢慢推近 ＋ 29 底片顆粒感（都在首頁大圖） */
+.fx-16 .hero, .fx-29 .hero { position: relative; overflow: hidden; isolation: isolate; }
+.fx-16 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: inherit; transform-origin: 60% 40%; animation: fx16 16s ease-out forwards; }
+@keyframes fx16 { from { transform: scale(1); } to { transform: scale(1.12); } }
+.fx-29 .hero::after { content: ""; position: absolute; inset: -50%; z-index: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fx29 .5s steps(4) infinite; }
+@keyframes fx29 { 0% { transform: translate(0,0); } 25% { transform: translate(-4%,3%); } 50% { transform: translate(3%,-5%); } 75% { transform: translate(-2%,-3%); } 100% { transform: translate(0,0); } }
+.fx-29 .hero .hero-in { position: relative; z-index: 1; }
+
+/* 2 標題黃線劃出 */
+.fx-2 .sh h2::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 10px; background: var(--y); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.7,0,.2,1); }
+.fx-2 .sh h2.fx-go::after { transform: scaleX(1); }
+.fx-2 .page-head h1::after { transform: scaleX(0); transform-origin: left; transition: transform .7s .2s cubic-bezier(.7,0,.2,1); }
+.fx-2 .page-head h1.fx-go::after { transform: scaleX(1); }
+
+/* 4 黃色幕簾揭開照片 */
+.fx-4 .intro-pic, .fx-4 .about-pic { position: relative; overflow: hidden; }
+.fx-4 .intro-pic::after, .fx-4 .about-pic::after { content: ""; position: absolute; inset: 0; background: var(--y); transform-origin: right; transition: transform .9s .1s cubic-bezier(.8,0,.2,1); }
+.fx-4 .intro-pic.fx-go::after, .fx-4 .about-pic.fx-go::after { transform: scaleX(0); }
+
+/* 13 文字填滿黃色 */
+.fx-13 .hl { color: transparent; -webkit-text-fill-color: transparent; background: linear-gradient(90deg, var(--y) 50%, var(--w) 50%) 100% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-position 1.1s .2s ease; }
+.fx-13 .hl.fx-go { background-position: 0 0; }
+.fx-13 .hl .fx-tag { -webkit-text-fill-color: #000; }
+
+/* 14 照片一張張彈出（首頁照片集錦；借用 main.js 的淡入） */
+.fx-14 .photo-grid:not(.wall) .photo.reveal { opacity: 0; transform: scale(.82); transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+.fx-14 .photo-grid:not(.wall) .photo.reveal.is-in { opacity: 1; transform: none; }
+.fx-14 .photo-grid:not(.wall) .photo:nth-child(2) { transition-delay: .12s; }
+.fx-14 .photo-grid:not(.wall) .photo:nth-child(3) { transition-delay: .24s; }
+.fx-14 .photo-grid:not(.wall) .photo:nth-child(4) { transition-delay: .36s; }
+
+/* 17 照片翻面出現（作品頁照片牆：先看到黃色背面，翻過來變照片） */
+.fx-17 .photo-grid.wall .photo.reveal { opacity: 1; transform: perspective(900px) rotateY(-90deg); transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+.fx-17 .photo-grid.wall .photo.reveal::after { content: ""; position: absolute; inset: 0; background: var(--y); pointer-events: none; transition: opacity 0s .3s; }
+.fx-17 .photo-grid.wall .photo.reveal.is-in { transform: perspective(900px) rotateY(0); }
+.fx-17 .photo-grid.wall .photo.reveal.is-in::after { opacity: 0; }
+.fx-17 .photo-grid.wall .photo:nth-child(even) { transition-delay: .1s; }
+.fx-17 .photo-grid.wall .photo:nth-child(even)::after { transition-delay: .4s; }
+
+/* 18 按鈕黃色滑入（滑鼠移過去才有） */
+.fx-18 .btn { background: linear-gradient(var(--k), var(--k)) left / 0 100% no-repeat var(--y); transition: background-size .35s cubic-bezier(.7,0,.2,1), color .25s; }
+.fx-18 .btn:hover { background: linear-gradient(var(--k), var(--k)) left / 100% 100% no-repeat var(--y); color: var(--y); }
+.fx-18 .btn-ghost, .fx-18 .btn-line { background: linear-gradient(var(--y), var(--y)) left / 0 100% no-repeat transparent; transition: background-size .35s cubic-bezier(.7,0,.2,1), color .25s, border-color .25s; }
+.fx-18 .btn-ghost:hover, .fx-18 .btn-line:hover { background: linear-gradient(var(--y), var(--y)) left / 100% 100% no-repeat transparent; color: var(--k); border-color: var(--y); }
+
+/* 21 全螢幕黃色選單（只有手機） */
+@media (max-width: 760px) {
+  .fx-21 .nav-links { display: flex; position: fixed; inset: 0; z-index: -1; padding: 88px var(--gut) 24px; background: var(--y); border: 0; clip-path: circle(0 at calc(100% - 44px) 32px); visibility: hidden; transition: clip-path .55s cubic-bezier(.7,0,.2,1), visibility 0s .55s; }
+  .fx-21 .nav-links.is-open { clip-path: circle(150% at calc(100% - 44px) 32px); visibility: visible; transition: clip-path .55s cubic-bezier(.7,0,.2,1), visibility 0s; }
+  .fx-21 .nav-links a { color: var(--k); font-size: 28px; font-weight: 900; min-height: 64px; border-bottom: 2px solid rgba(0,0,0,.15); }
+  .fx-21 .nav-links .nav-cta { background: var(--k); color: var(--y); font-size: 20px; margin-top: 20px; }
+  .fx-21.fx-menu-open .logo { color: var(--k); }
+  .fx-21.fx-menu-open .menu-btn span { background: var(--k); }
+  .fx-21.fx-menu-open body { overflow: hidden; }
+}
+
+/* ?fx=show 的編號標籤 */
+.fx-tag { display: inline-block; position: relative; z-index: 30; margin: 0 8px 4px 0; padding: 2px 6px; background: #FFD400; color: #000; font: 900 12px/1.3 var(--font); letter-spacing: 0; vertical-align: top; -webkit-text-fill-color: #000; box-shadow: 0 0 0 2px #000; }
+.fx-tag.is-off { background: #555; color: #fff; -webkit-text-fill-color: #fff; }
