@@ -23,6 +23,17 @@
     return node;
   }
 
+
+  /* 圖示（Lucide，ISC 授權） */
+  var ICONS = {"trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /><path d=\"M4 22h16\" /><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /><path d=\"M11 12 5.12 2.2\" /><path d=\"m13 12 5.88-9.8\" /><path d=\"M8 7h8\" /><circle cx=\"12\" cy=\"17\" r=\"5\" /><path d=\"M12 18v-2h-.5\" />"};
+  function icon(name) {
+    var span = document.createElement("span");
+    span.className = "p-ic";
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg>";
+    return span;
+  }
+
   function youtubeId(url) {
     if (!url) return null;
     var m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
@@ -38,10 +49,23 @@
   }
 
   /* ---------- 作品卡 ---------- */
+  /* YouTube 連結：點了在網頁裡播放（GLightbox），不用跳到 YouTube */
+  function lightboxVideo(a, url) {
+    var id = youtubeId(url);
+    if (!id || !window.GLightbox) return;
+    a.href = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    a.removeAttribute("target");
+    a.classList.add("glightbox", "is-video");
+    a.setAttribute("data-type", "external");
+    a.setAttribute("data-gallery", "videos");
+    a.appendChild(el("span", { className: "play-badge", "aria-hidden": "true" }));
+  }
+
   function workCard(w) {
     var hasUrl = !!w.url;
     var card = el(hasUrl ? "a" : "div", { className: "work-card" });
     if (hasUrl) { card.href = w.url; card.target = "_blank"; card.rel = "noopener"; }
+    lightboxVideo(card, w.url);
 
     var thumbSrc = w.thumb || (youtubeId(w.url) ? "https://i.ytimg.com/vi/" + youtubeId(w.url) + "/hqdefault.jpg" : null);
     if (thumbSrc) {
@@ -113,6 +137,7 @@
         el("span", { className: "tag", text: String(i + 1).padStart(2, "0") + "｜" + t.level }),
         el("span", { className: "title", text: t.title })
       ]);
+      lightboxVideo(a, t.url);
       if (i >= 6) a.classList.add("is-more");
       tutBox.appendChild(a);
     });
@@ -125,7 +150,8 @@
     list.forEach(function (ph) {
       var img = el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" });
       if (ph.pos) img.style.objectPosition = ph.pos;
-      var fig = el("figure", { className: "photo" }, [img]);
+      var link = el("a", { href: ph.src, className: "glightbox", "data-gallery": box.id || "photos", "aria-label": "放大照片：" + (ph.alt || "") }, [img]);
+      var fig = el("figure", { className: "photo" }, [link]);
       box.appendChild(fig);
     });
   }
@@ -184,7 +210,12 @@
       if (it.url) { row.href = it.url; row.target = "_blank"; row.rel = "noopener"; }
       row.appendChild(el("span", { className: "y", text: String(it.year) }));
       row.appendChild(el("span", { className: "t", text: it.title }));
-      if (withPlace && it.place) row.appendChild(el("span", { className: "p", text: it.place }));
+      if (withPlace && it.place) {
+        var pl = el("span", { className: "p", text: it.place });
+        if (it.place === "冠軍") pl.insertBefore(icon("trophy"), pl.firstChild);
+        else if (it.place === "亞軍") pl.insertBefore(icon("medal"), pl.firstChild);
+        row.appendChild(pl);
+      }
       /* 同一年的第一列加 new-year：畫黃色分隔線、只顯示一次年份 */
       ul.appendChild(el("li", { className: it.year !== lastYear ? "new-year" : "" }, [row]));
       lastYear = it.year;
@@ -281,4 +312,25 @@
 
   /* 頁尾年份 */
   Array.prototype.forEach.call(document.querySelectorAll("[data-year]"), function (n) { n.textContent = new Date().getFullYear(); });
+
+  /* ---------- 照片放大、影片站內播放 ---------- */
+  if (window.GLightbox) {
+    GLightbox({ selector: ".glightbox", touchNavigation: true, loop: true, width: "960px", height: "540px", videosWidth: "960px" });
+  }
+
+  /* ---------- 卡片和照片輕輕淡入（手機開「減少動態」就不做） ---------- */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll(".work-card, .photo-grid .photo, .tile, .course, .svc article, .teach-group, .tut-card, .contact-item, .roles > div");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(targets, function (t) {
+      if (t.getBoundingClientRect().top < window.innerHeight) return;
+      t.classList.add("reveal");
+      io.observe(t);
+    });
+  }
 })();
