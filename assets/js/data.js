@@ -7,7 +7,7 @@
      url       連結（YouTube 會自動抓縮圖；IG 和其他網站顯示文字卡）
      thumb     （選填）自訂縮圖路徑，例如 "images/works/hoka.jpg"，會蓋過自動縮圖
      role      （選填）你在這個案子的角色，例如「動作指導」
-     featured  （選填）true = 首頁「作品精選」，選 3 個
+     featured  （選填）true = 首頁「商業作品」，選 3 個
      featuredBrand （選填）true = 首頁「品牌合作精選」，選 3 個
    ========================================================= */
 
@@ -24,19 +24,19 @@ window.SITE_DATA = {
 
   /* 作品分類：依「對方請我做什麼」分。key 對應下面 works 的 category
      brand    品牌找我拍的：廣告、形象片、社群業配
-     film     MV、短片、節目裡的演出或動作指導（role 寫角色）
+     film     商業拍攝：MV、短片、廣告裡的演出或動作指導（role 寫角色）
      show     現場表演
      media    節目、新聞、採訪
      creative 自己企劃拍攝的作品、短片比賽 */
   categories: {
     brand: "品牌合作",
-    film: "影視・動作指導",
+    film: "商業拍攝",
     show: "跑酷表演",
     media: "節目採訪",
     creative: "個人創作"
   },
 
-  /* 精選：featuredBrand = 首頁「品牌合作精選」3 個；featured = 首頁「作品精選」3 個 */
+  /* 精選：featuredBrand = 首頁「品牌合作」3 個；featured = 首頁「商業作品」3 個 */
   works: [
     /* ---------- 品牌合作 ---------- */
     { year: 2025, category: "brand", title: "藍光盾 手機保護貼", role: "社群短影音", url: "https://www.instagram.com/reel/DLuu88ax6W1/", featuredBrand: true },
@@ -56,9 +56,9 @@ window.SITE_DATA = {
     { year: 2022, category: "brand", title: "藍光盾 電競霧面保護貼", url: "https://www.youtube.com/watch?v=Qyp1xYGT1b0" },
 
     /* ---------- 影視・動作指導 ---------- */
-    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y" },
-    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w" },
-    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso" },
+    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y", featured: true },
+    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w", featured: true },
+    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso", featured: true },
 
     /* ---------- 節目採訪 ---------- */
     { year: 2026, category: "media", title: "客家電視台《自學，學到哪裡去》", url: "https://www.youtube.com/watch?v=s_96WbxhQd8" },
@@ -80,9 +80,9 @@ window.SITE_DATA = {
     { year: 2022, category: "show", title: "白晝之夜 跑酷工人命", url: "https://www.instagram.com/p/CjMolJ-L1Xq/" },
 
     /* ---------- 個人創作 ---------- */
-    { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE", featured: true },
-    { year: 2024, category: "creative", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/", featured: true },
-    { year: 2024, category: "creative", title: "My 2024 Parkour 年度回顧", role: "企劃・剪輯", url: "https://www.instagram.com/p/DEM3-vCzi7_/", featured: true },
+    { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },
+    { year: 2024, category: "creative", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/" },
+    { year: 2024, category: "creative", title: "My 2024 Parkour 年度回顧", role: "企劃・剪輯", url: "https://www.instagram.com/p/DEM3-vCzi7_/" },
     { year: 2025, category: "creative", title: "Lexus MY Film 短影片比賽", role: "短片比賽", url: "https://www.instagram.com/reel/DJwPsmZT5ft/" },
     { year: 2024, category: "creative", title: "MFA HONG KONG", url: "https://www.youtube.com/watch?v=1qkXNkKAqLY" },
     { year: 2024, category: "creative", title: "Red Bull 超越極限", url: "https://www.instagram.com/p/DBu6C1Uz0Z_/" },
@@ -95,12 +95,21 @@ window.SITE_DATA = {
   ],
 
   /* 照片牆：照片放 images/photos/，每張 200KB 以內。前 6 張會出現在首頁
-     { src: "images/photos/01.jpg", alt: "照片內容說明", caption: "（選填）地點或活動" } */
+     { src: "images/photos/01.jpg", alt: "照片內容說明", pos: "臉的位置 左右% 上下%", area: "照片牆位置 a～l" }
+     照片上不放文字；pos 讓裁切時一定看得到臉。前 4 張（首頁）：橫、橫、直、直。照片牆 12 格排法在 style.css .photo-grid.wall */
   photos: [
-    { src: "images/photos/01.jpg", alt: "王信傑在藍天下跳躍" },
-    { src: "images/photos/02.jpg", alt: "王信傑在水泥牆上飛撲", caption: "HOKA Challenger 7 拍攝" },
-    { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱" },
-    { src: "images/photos/04.jpg", alt: "王信傑在攀岩館" }
+    { src: "images/photos/12.jpg", alt: "王信傑攀上鐵架", pos: "45% 19%", area: "a" },
+    { src: "images/photos/01.jpg", alt: "王信傑在藍天下跳躍", pos: "56% 15%", area: "i" },
+    { src: "images/photos/10.jpg", alt: "王信傑在比賽中跳躍", pos: "38% 24%", area: "b" },
+    { src: "images/photos/04.jpg", alt: "王信傑攀上鐵網", pos: "40% 28%", area: "c" },
+    { src: "images/photos/07.jpg", alt: "王信傑穿黑色運動衣", pos: "26% 18%", area: "d" },
+    { src: "images/photos/05.jpg", alt: "王信傑做海廢手作", pos: "50% 15%", area: "e" },
+    { src: "images/photos/09.jpg", alt: "王信傑穿西裝", pos: "50% 20%", area: "f" },
+    { src: "images/photos/06.jpg", alt: "王信傑戴帽子的半身照", pos: "45% 25%", area: "g" },
+    { src: "images/photos/11.jpg", alt: "王信傑的背影", pos: "50% 30%", area: "h" },
+    { src: "images/photos/02.jpg", alt: "王信傑坐著微笑", pos: "37% 10%", area: "j" },
+    { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱", pos: "73% 50%", area: "k" },
+    { src: "images/photos/08.jpg", alt: "王信傑在攀岩館", pos: "50% 30%", area: "l" }
   ],
 
   /* 跑酷長影片（關於頁）：想加就在這裡多一行，只支援 YouTube */
@@ -153,21 +162,22 @@ window.SITE_DATA = {
     { year: 2022, title: "全國跑酷大賽", place: "亞軍", url: "https://www.instagram.com/reel/CmawiBLqtcL/" }
   ],
 
-  /* 教學經歷（關於頁、課程頁） */
+  /* 教學經歷（課程頁）：type 是分類，順序看 teachingTypes */
+  teachingTypes: ["工作坊", "跑酷營隊", "選手指導", "體驗活動", "學校與機構"],
   teaching: [
-    { year: 2026, title: "移動島嶼 專業工作坊", url: "https://www.instagram.com/p/DVN3mJmEw1w/" },
-    { year: 2026, title: "淡江大學跑酷社 特約教師", url: "" },
-    { year: 2025, title: "成為全台女子跑酷冠軍計畫", url: "https://www.instagram.com/reel/DSSRxkEEiNA/" },
-    { year: 2025, title: "展賦自學團 專任跑酷教師", url: "https://www.facebook.com/share/r/1JejqC15jV/" },
-    { year: 2025, title: "士林紅石 跑酷抱石動態班", url: "" },
-    { year: 2025, title: "舊式凹豆｜跑酷體驗", url: "" },
-    { year: 2025, title: "玩野季｜跑酷體驗", url: "" },
-    { year: 2024, title: "跑酷與動態抱石訓練講座", url: "https://www.instagram.com/p/C888YZABRny/" },
-    { year: 2024, title: "哈柏露塔實驗小學 跑酷社團", url: "" },
-    { year: 2024, title: "街道小玩咖 跑酷體驗活動", url: "" },
-    { year: 2023, title: "桃園方圓幼兒園 跑酷體驗課", url: "" },
-    { year: 2022, title: "全國跑酷大賽兒童組冠軍（指導教練）", url: "" },
-    { year: 2022, title: "全台跑酷大交流 教練營", url: "" },
-    { year: 2022, title: "新光三越 兒童闖關", url: "" }
+    { year: 2026, type: "工作坊", title: "移動島嶼 專業工作坊", url: "https://www.instagram.com/p/DVN3mJmEw1w/" },
+    { year: 2026, type: "學校與機構", title: "淡江大學跑酷社 特約教師", url: "" },
+    { year: 2025, type: "選手指導", title: "成為全台女子跑酷冠軍計畫", url: "https://www.instagram.com/reel/DSSRxkEEiNA/" },
+    { year: 2025, type: "學校與機構", title: "展賦自學團 專任跑酷教師", url: "https://www.facebook.com/share/r/1JejqC15jV/" },
+    { year: 2025, type: "學校與機構", title: "士林紅石 跑酷抱石動態班", url: "" },
+    { year: 2025, type: "體驗活動", title: "舊式凹豆｜跑酷體驗", url: "" },
+    { year: 2025, type: "體驗活動", title: "玩野季｜跑酷體驗", url: "" },
+    { year: 2024, type: "工作坊", title: "跑酷與動態抱石訓練講座", url: "https://www.instagram.com/p/C888YZABRny/" },
+    { year: 2024, type: "學校與機構", title: "哈柏露塔實驗小學 跑酷社團", url: "" },
+    { year: 2024, type: "體驗活動", title: "街道小玩咖 跑酷體驗活動", url: "" },
+    { year: 2023, type: "體驗活動", title: "桃園方圓幼兒園 跑酷體驗課", url: "" },
+    { year: 2022, type: "選手指導", title: "全國跑酷大賽兒童組冠軍（指導教練）", url: "" },
+    { year: 2022, type: "跑酷營隊", title: "全台跑酷大交流 教練營", url: "" },
+    { year: 2022, type: "體驗活動", title: "新光三越 兒童闖關", url: "" }
   ]
 };

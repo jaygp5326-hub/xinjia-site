@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>作品｜王信傑 Xinjia Wang</title>
-<meta name="description" content="王信傑的跑酷作品集：商業拍攝、商品廣告、節目採訪、跑酷表演與個人創作。">
-<meta property="og:title" content="王信傑 作品集">
+<title>作品集｜王信傑</title>
+<meta name="description" content="王信傑的品牌合作、影視與動作指導、跑酷表演、節目採訪和個人創作。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="作品集｜王信傑">
+<meta property="og:description" content="王信傑的品牌合作、影視與動作指導、跑酷表演、節目採訪和個人創作。">
 <meta property="og:image" content="https://jaygp5326-hub.github.io/xinjia-site/images/og.jpg">
-<meta name="theme-color" content="#070D17">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="works">
 <a class="skip-link" href="#main">跳到內容</a>
 
-<header class="site-header">
-  <nav class="wrap nav" aria-label="主選單">
-    <a class="brand" href="index.html">王信傑 <small>Xinjia Wang</small></a>
+<!-- ========== 頁首（每頁相同，改的話 5 頁都要改） ========== -->
+<header class="hd" data-sec="頁首">
+  <nav class="wrap nav-bar" aria-label="主選單">
+    <a class="logo" href="index.html">首頁</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">選單</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="about.html" data-page="about">關於</a></li>
@@ -30,42 +33,35 @@
   </nav>
 </header>
 
-<section class="page-hero on-dark">
-  <div class="wrap">
-    <p class="eyebrow">作品集</p>
-    <h1 class="display">作品集</h1>
-    <p class="lead">品牌合作、影視與動作指導、表演、節目採訪和個人創作。點卡片看影片。</p>
-  </div>
-</section>
+<main id="main" class="wrap">
+  <div class="page-head" data-sec="頁面標題"><h1>作品集</h1></div>
 
-<main id="main" class="wrap stack" style="gap:32px;">
   <!-- 篩選按鈕和作品卡由 main.js 依 data.js 自動產生 -->
-  <div class="filters" id="works-filters" role="group" aria-label="作品分類"></div>
-  <div class="works-grid" id="works-grid"></div>
-  <div class="photo-grid wall" id="photo-wall" hidden></div>
-  <noscript><p>這一頁需要開啟 JavaScript 才能顯示作品。</p></noscript>
+  <section data-sec="作品">
+    <div class="filters" id="works-filters" role="group" aria-label="作品分類"></div>
+    <div class="works-grid" id="works-grid"></div>
+    <noscript><p>這一頁需要開啟 JavaScript 才能顯示作品。</p></noscript>
+  </section>
+
+  <!-- 照片牆：data.js 的 photos 全部 -->
+  <section class="sec" id="photos" data-sec="照片牆" aria-labelledby="photos-title">
+    <div class="sh"><h2 id="photos-title">照片牆</h2></div>
+    <div class="photo-grid wall" id="photo-wall"></div>
+  </section>
 </main>
 
-<footer class="site-footer on-dark">
-  <div class="wrap">
-    <div class="footer-top">
-      <h2 class="section-title-zh">聯絡方式</h2>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="contact.html">合作洽詢</a>
-        <a class="btn btn-ghost" href="courses.html">看課程</a>
-      </div>
+<!-- ========== 頁尾（每頁相同） ========== -->
+<footer class="ft" data-sec="頁尾">
+  <div class="wrap ft-in">
+    <a class="ft-cta" href="contact.html">合作洽詢</a>
+    <div class="icons">
+      <a class="ic" href="mailto:jay.gp5326@gmail.com" aria-label="寄 Email：jay.gp5326@gmail.com" title="jay.gp5326@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a class="ic" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener" aria-label="加 LINE 好友" title="加 LINE 好友"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.1 3.7 7.6 8.7 8.3.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.2C22.5 6.3 17.8 2.5 12 2.5z" fill="currentColor"/><text class="line-text" x="12" y="13.6" text-anchor="middle" font-size="6.4" font-weight="900" font-family="Arial, Helvetica, sans-serif" fill="#000">LINE</text></svg></a>
+      <a class="ic" href="https://www.instagram.com/xinjia.pk/" target="_blank" rel="noopener" aria-label="Instagram @xinjia.pk" title="Instagram @xinjia.pk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
+      <a class="ic" href="https://www.youtube.com/@w.s_watchstep" target="_blank" rel="noopener" aria-label="YouTube 跑酷教學影片" title="YouTube 跑酷教學影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1.4-2.8-3-3C16.6 5 12 5 12 5s-4.6 0-7 .2c-1.6.2-2.8 1.4-3 3C1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1.4 2.8 3 3 2.4.2 7 .2 7 .2s4.6 0 7-.2c1.6-.2 2.8-1.4 3-3 .2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8zM10 9v6l5.2-3z" fill="currentColor" fill-rule="evenodd"/></svg></a>
+      <a class="ic" href="https://www.facebook.com/profile.php?id=61556639293844" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="currentColor"/></svg></a>
     </div>
-    <div class="footer-icons">
-      <a class="icon-link" href="mailto:jay.gp5326@gmail.com" aria-label="寄 Email：jay.gp5326@gmail.com" title="寄 Email：jay.gp5326@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-      <a class="icon-link" href="https://www.instagram.com/xinjia.pk/" target="_blank" rel="noopener" aria-label="Instagram @xinjia.pk" title="Instagram @xinjia.pk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
-      <a class="icon-link" href="https://www.youtube.com/@w.s_watchstep" target="_blank" rel="noopener" aria-label="YouTube 跑酷教學影片" title="YouTube 跑酷教學影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1.4-2.8-3-3C16.6 5 12 5 12 5s-4.6 0-7 .2c-1.6.2-2.8 1.4-3 3C1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1.4 2.8 3 3 2.4.2 7 .2 7 .2s4.6 0 7-.2c1.6-.2 2.8-1.4 3-3 .2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8z" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="var(--navy)"/></svg></a>
-      <a class="icon-link" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener" aria-label="加 LINE 好友" title="加 LINE 好友"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="currentColor"/><text x="12" y="13.3" text-anchor="middle" font-size="5.6" font-weight="900" font-family="Arial, sans-serif" fill="var(--navy)">LINE</text></svg></a>
-    </div>
-    <p class="footer-mail">jay.gp5326@gmail.com</p>
-    <div class="footer-bottom">
-      <span>© <span data-year>2026</span> 王信傑 Xinjia Wang</span>
-      <span>中華民國跑酷協會理事長</span>
-    </div>
+    <p class="cp">© <span data-year>2026</span> 王信傑｜中華民國跑酷協會理事長</p>
   </div>
 </footer>
 

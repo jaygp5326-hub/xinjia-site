@@ -69,7 +69,7 @@
     list.forEach(function (w) { container.appendChild(workCard(w)); });
   }
 
-  /* 首頁精選：作品精選（featured）＋品牌合作精選（featuredBrand） */
+  /* 首頁精選：商業作品（featured）＋品牌合作（featuredBrand） */
   var featured = document.getElementById("featured-grid");
   if (featured && DATA.works) {
     renderWorks(featured, DATA.works.filter(function (w) { return w.featured; }).slice(0, 3));
@@ -113,17 +113,9 @@
         el("span", { className: "tag", text: String(i + 1).padStart(2, "0") + "｜" + t.level }),
         el("span", { className: "title", text: t.title })
       ]);
-      if (i >= 8) a.classList.add("is-more");
+      if (i >= 6) a.classList.add("is-more");
       tutBox.appendChild(a);
     });
-    var moreBtn = document.getElementById("tutorials-more");
-    if (moreBtn) {
-      if (DATA.tutorials.length <= 8) moreBtn.remove();
-      else {
-        moreBtn.textContent = "看全部 " + DATA.tutorials.length + " 支";
-        moreBtn.addEventListener("click", function () { tutBox.classList.add("show-all"); moreBtn.remove(); });
-      }
-    }
   }
 
   /* ---------- 照片 ---------- */
@@ -131,8 +123,9 @@
   function renderPhotos(box, list) {
     box.innerHTML = "";
     list.forEach(function (ph) {
-      var fig = el("figure", { className: "photo" }, [el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" })]);
-      if (ph.caption) fig.appendChild(el("figcaption", { text: ph.caption }));
+      var img = el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" });
+      if (ph.pos) img.style.objectPosition = ph.pos;
+      var fig = el("figure", { className: "photo" }, [img]);
       box.appendChild(fig);
     });
   }
@@ -142,40 +135,41 @@
     document.getElementById("photos-home").hidden = false;
   }
 
-  /* 作品頁：全部＋篩選 */
+  /* 作品頁：分類篩選（預設先顯示商業拍攝）＋照片牆 */
+  var wall = document.getElementById("photo-wall");
+  if (wall && PHOTOS.length) {
+    /* 照片牆：每張照片在 data.js 用 area 指定位置（排法在 style.css） */
+    var list = PHOTOS.slice(0, 12);
+    renderPhotos(wall, list);
+    Array.prototype.forEach.call(wall.children, function (fig, i) { if (list[i].area) fig.style.gridArea = list[i].area; });
+  }
+
   var allGrid = document.getElementById("works-grid");
   var filterBar = document.getElementById("works-filters");
   if (allGrid && DATA.works) {
     var sorted = DATA.works.slice().sort(function (a, b) { return b.year - a.year; });
-    var current = "all";
+    var current = CATS.film ? "film" : "all";
 
-    var wall = document.getElementById("photo-wall");
     function apply() {
-      var isPhotos = current === "photos";
-      allGrid.hidden = isPhotos;
-      if (wall) { wall.hidden = !isPhotos; if (isPhotos) renderPhotos(wall, PHOTOS); }
       var list = current === "all" ? sorted : sorted.filter(function (w) { return w.category === current; });
-      if (!isPhotos) renderWorks(allGrid, list);
+      renderWorks(allGrid, list);
       Array.prototype.forEach.call(filterBar.querySelectorAll(".chip"), function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-filter") === current ? "true" : "false");
       });
     }
 
     if (filterBar) {
-      var keys = ["all"].concat(Object.keys(CATS));
-      if (PHOTOS.length) keys.push("photos");
-      keys.forEach(function (k) {
-        var n = k === "all" ? sorted.length : k === "photos" ? PHOTOS.length : sorted.filter(function (w) { return w.category === k; }).length;
+      /* 順序：data.js categories 的順序，最後是「全部」 */
+      Object.keys(CATS).concat(["all"]).forEach(function (k) {
         var btn = el("button", { type: "button", className: "chip", "data-filter": k, "aria-pressed": "false" }, [
-          document.createTextNode(k === "all" ? "全部" : k === "photos" ? "照片牆" : CATS[k]),
-          el("span", { className: "count", text: String(n) })
+          document.createTextNode(k === "all" ? "全部" : CATS[k])
         ]);
         btn.addEventListener("click", function () { current = k; apply(); });
         filterBar.appendChild(btn);
       });
-      /* 網址帶 #commercial 這類分類時，直接切到那一類 */
+      /* 網址帶 #brand 這類分類時，直接切到那一類 */
       var fromHash = (location.hash || "").replace("#", "");
-      if (CATS[fromHash] || (fromHash === "photos" && PHOTOS.length)) current = fromHash;
+      if (CATS[fromHash] || fromHash === "all") current = fromHash;
     }
     apply();
   }
@@ -184,17 +178,35 @@
   function renderList(id, items, withPlace) {
     var ul = document.getElementById(id);
     if (!ul || !items) return;
+    var lastYear = null;
     items.forEach(function (it) {
       var row = el(it.url ? "a" : "div", { className: "row" + (it.highlight ? " hl" : "") });
       if (it.url) { row.href = it.url; row.target = "_blank"; row.rel = "noopener"; }
       row.appendChild(el("span", { className: "y", text: String(it.year) }));
       row.appendChild(el("span", { className: "t", text: it.title }));
       if (withPlace && it.place) row.appendChild(el("span", { className: "p", text: it.place }));
-      ul.appendChild(el("li", {}, [row]));
+      /* 同一年的第一列加 new-year：畫黃色分隔線、只顯示一次年份 */
+      ul.appendChild(el("li", { className: it.year !== lastYear ? "new-year" : "" }, [row]));
+      lastYear = it.year;
     });
   }
   renderList("list-results", DATA.results, true);
   renderList("list-teaching", DATA.teaching, false);
+
+  /* 教學經歷：依 type 分類 */
+  var tg = document.getElementById("teaching-groups");
+  if (tg && DATA.teaching) {
+    (DATA.teachingTypes || []).forEach(function (type) {
+      var items = DATA.teaching.filter(function (t) { return t.type === type; });
+      if (!items.length) return;
+      var ul = el("ul", {});
+      items.forEach(function (it) {
+        var node = it.url ? el("a", { href: it.url, target: "_blank", rel: "noopener", text: it.title }) : el("span", { text: it.title });
+        ul.appendChild(el("li", {}, [node]));
+      });
+      tg.appendChild(el("div", { className: "teach-group" }, [el("h3", { text: type }), ul]));
+    });
+  }
 
   /* 數字：作品數自動算 */
   Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function (node) {
