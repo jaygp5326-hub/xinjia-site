@@ -113,17 +113,9 @@
         el("span", { className: "tag", text: String(i + 1).padStart(2, "0") + "｜" + t.level }),
         el("span", { className: "title", text: t.title })
       ]);
-      if (i >= 8) a.classList.add("is-more");
+      if (i >= 6) a.classList.add("is-more");
       tutBox.appendChild(a);
     });
-    var moreBtn = document.getElementById("tutorials-more");
-    if (moreBtn) {
-      if (DATA.tutorials.length <= 8) moreBtn.remove();
-      else {
-        moreBtn.textContent = "看全部 " + DATA.tutorials.length + " 支";
-        moreBtn.addEventListener("click", function () { tutBox.classList.add("show-all"); moreBtn.remove(); });
-      }
-    }
   }
 
   /* ---------- 照片 ---------- */
@@ -132,7 +124,6 @@
     box.innerHTML = "";
     list.forEach(function (ph) {
       var fig = el("figure", { className: "photo" }, [el("img", { src: ph.src, alt: ph.alt || "", loading: "lazy" })]);
-      if (ph.caption) fig.appendChild(el("figcaption", { text: ph.caption }));
       box.appendChild(fig);
     });
   }
@@ -144,7 +135,27 @@
 
   /* 作品頁：分類篩選（預設先顯示商業拍攝）＋照片牆 */
   var wall = document.getElementById("photo-wall");
-  if (wall && PHOTOS.length) renderPhotos(wall, PHOTOS);
+  if (wall && PHOTOS.length) {
+    /* 照片牆：整塊是正方形，依照片數量換拼貼排法（最多 9 張） */
+    var LAYOUTS = {
+      1: ["a"],
+      2: ["a b", "a b"],
+      3: ["a a b", "a a b", "c c b"],
+      4: ["a a b", "a a c", "d d c"],
+      5: ["a a b", "a a c", "d e c"],
+      6: ["a a b", "a a c", "d e f"],
+      7: ["a a b c", "a a d d", "e f d d", "e g g g"],
+      8: ["a a b c", "a a d e", "f g g e", "f h h e"],
+      9: ["a b c", "d e f", "g h i"]
+    };
+    var list = PHOTOS.slice(0, 9);
+    renderPhotos(wall, list);
+    var rows = LAYOUTS[list.length];
+    wall.style.gridTemplateAreas = rows.map(function (r) { return '"' + r + '"'; }).join(" ");
+    wall.style.gridTemplateColumns = "repeat(" + rows[0].split(" ").length + ", minmax(0, 1fr))";
+    wall.style.gridTemplateRows = "repeat(" + rows.length + ", minmax(0, 1fr))";
+    Array.prototype.forEach.call(wall.children, function (fig, i) { fig.style.gridArea = "abcdefghi"[i]; });
+  }
 
   var allGrid = document.getElementById("works-grid");
   var filterBar = document.getElementById("works-filters");
@@ -163,10 +174,8 @@
     if (filterBar) {
       /* 順序：data.js categories 的順序，最後是「全部」 */
       Object.keys(CATS).concat(["all"]).forEach(function (k) {
-        var n = k === "all" ? sorted.length : sorted.filter(function (w) { return w.category === k; }).length;
         var btn = el("button", { type: "button", className: "chip", "data-filter": k, "aria-pressed": "false" }, [
-          document.createTextNode(k === "all" ? "全部" : CATS[k]),
-          el("span", { className: "count", text: String(n) })
+          document.createTextNode(k === "all" ? "全部" : CATS[k])
         ]);
         btn.addEventListener("click", function () { current = k; apply(); });
         filterBar.appendChild(btn);
@@ -196,6 +205,21 @@
   }
   renderList("list-results", DATA.results, true);
   renderList("list-teaching", DATA.teaching, false);
+
+  /* 教學經歷：依 type 分類 */
+  var tg = document.getElementById("teaching-groups");
+  if (tg && DATA.teaching) {
+    (DATA.teachingTypes || []).forEach(function (type) {
+      var items = DATA.teaching.filter(function (t) { return t.type === type; });
+      if (!items.length) return;
+      var ul = el("ul", {});
+      items.forEach(function (it) {
+        var node = it.url ? el("a", { href: it.url, target: "_blank", rel: "noopener", text: it.title }) : el("span", { text: it.title });
+        ul.appendChild(el("li", {}, [node]));
+      });
+      tg.appendChild(el("div", { className: "teach-group" }, [el("h3", { text: type }), ul]));
+    });
+  }
 
   /* 數字：作品數自動算 */
   Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function (node) {

@@ -22,13 +22,13 @@
 <!-- ========== 頁首（每頁相同，改的話 5 頁都要改） ========== -->
 <header class="hd" data-sec="頁首">
   <nav class="wrap nav-bar" aria-label="主選單">
-    <a class="logo" href="index.html">王信傑</a>
+    <a class="logo" href="index.html">王信傑<span>跑酷運動員</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">選單</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="about.html" data-page="about">關於</a></li>
       <li><a href="works.html" data-page="works">作品</a></li>
       <li><a href="courses.html" data-page="courses">課程</a></li>
-      <li><a class="nav-cta" href="contact.html" data-page="contact">聯絡方式</a></li>
+      <li><a class="nav-cta" href="contact.html" data-page="contact">合作洽詢</a></li>
     </ul>
   </nav>
 </header>
@@ -36,120 +36,105 @@
 <main id="main" class="wrap">
   <div class="page-head" data-sec="頁面標題"><h1>跑酷課程</h1></div>
 
-  <!-- 四種課程：點卡片跳到下面的詳細介紹 -->
-  <section class="sec" data-sec="選課程" aria-labelledby="pick-title" style="padding-top:32px">
+  <!-- 1 選擇你的課程：課程內容都在這四張卡裡 -->
+  <section class="sec" data-sec="選擇你的課程" aria-labelledby="pick-title" style="padding-top:32px">
     <div class="sh"><h2 id="pick-title">選擇你的課程</h2></div>
-    <div class="course-pick">
-      <a class="pick" href="#kids"><span class="h">兒童私人小班制</span><span class="d">小班或一對一，依孩子的年齡和程度安排。</span><span class="go">詳細方案</span></a>
-      <a class="pick" href="#adult-private"><span class="h">成人私人小班制</span><span class="d">學特定動作、準備比賽或拍片。</span><span class="go">詳細方案</span></a>
-      <a class="pick" href="#adult-basic"><span class="h">成人跑酷初階班</span><span class="d">零基礎的大人，從落地、翻滾開始。</span><span class="go">詳細方案</span></a>
-      <a class="pick" href="#workshop"><span class="h">跑酷大師工作坊</span><span class="d">每 1～2 個月一場，一場一個主題。</span><span class="go">詳細方案</span></a>
+    <div class="course-grid">
+      <article class="course" id="kids">
+        <h3>兒童私人小班制</h3>
+        <p>小班或一對一，依孩子的年齡和程度安排內容。</p>
+        <dl class="cd-info">
+          <dt>適合</dt><dd>［待填：幾歲到幾歲、需不需要基礎］</dd>
+          <dt>人數</dt><dd>［待填：例如 1～4 人一班］</dd>
+          <dt>地區</dt><dd>台北（大安、內湖、萬華）</dd>
+          <dt>費用</dt><dd>依人數與堂數安排，請 LINE 詢問</dd>
+        </dl>
+        <a class="btn" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener">LINE 詢問</a>
+      </article>
+      <article class="course" id="adult-private">
+        <h3>成人私人小班制</h3>
+        <p>學特定動作、準備比賽，或為拍攝練動作。</p>
+        <dl class="cd-info">
+          <dt>適合</dt><dd>18 歲以上，有明確目標的人</dd>
+          <dt>人數</dt><dd>［待填：例如 1～3 人］</dd>
+          <dt>時間地點</dt><dd>［待填：例如雙方約定，台北市區］</dd>
+          <dt>費用</dt><dd>［待填］</dd>
+        </dl>
+        <a class="btn" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener">LINE 預約</a>
+      </article>
+      <article class="course" id="adult-basic">
+        <h3>成人跑酷初階班</h3>
+        <p>給零基礎的大人。內容：落地、翻滾、基本跳躍、撐躍、攀爬。</p>
+        <dl class="cd-info">
+          <dt>適合</dt><dd>零基礎、18 歲以上</dd>
+          <dt>時間</dt><dd>［待填］</dd>
+          <dt>地點</dt><dd>［待填］</dd>
+          <dt>費用</dt><dd>［待填］</dd>
+        </dl>
+        <a class="btn" href="https://jaygp5326-hub.github.io/Parkour-adult-class/" target="_blank" rel="noopener">看報名頁</a>
+      </article>
+      <article class="course" id="workshop">
+        <h3>金牌特務 跑酷大師工作坊</h3>
+        <p>每 1～2 個月一場，給已經在練跑酷的人，一場一個主題。</p>
+        <dl class="cd-info">
+          <dt>適合</dt><dd>有跑酷基礎，或上過初階班</dd>
+          <dt>下一場</dt><dd>［待填：日期、地點、主題］</dd>
+          <dt>費用</dt><dd>［待填］</dd>
+        </dl>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf8Z9R6cItCw4rw631BNgeAFeXuZDV4eSiEGH9T6P-w4VlYKA/viewform" target="_blank" rel="noopener">填報名表</a>
+      </article>
     </div>
   </section>
 
-  <!-- 團體邀約：按鈕帶到聯絡方式頁表單，自動選好「團體課程」 -->
+  <!-- 2 團體課程與活動邀約 -->
   <section class="sec" data-sec="團體邀約" aria-labelledby="group-title">
     <div class="group-box">
-      <div>
-        <h2 id="group-title" class="h2">團體課程與活動邀約</h2>
-        <p>企業團建、學校社團、營隊、體驗活動和講座。人數、時長、場地都可以談。</p>
-        <p class="past">合作過：哈柏露塔實驗小學跑酷社團、展賦自學團、淡江大學跑酷社、新光三越兒童闖關、士林紅石</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn" href="contact.html#group">寄團體邀約</a>
-        <a class="btn btn-ghost" href="https://moveinsight.com.tw/" target="_blank" rel="noopener">營隊：移動識界</a>
-      </div>
+      <h2 id="group-title" class="h2">團體課程與活動邀約</h2>
+      <p>企業團建、學校社團、營隊、體驗活動和講座。</p>
+      <p class="past">合作過：哈柏露塔實驗小學跑酷社團、展賦自學團、淡江大學跑酷社、新光三越兒童闖關、士林紅石</p>
+      <a class="more" href="#teaching">過往教學經歷 ↓</a>
     </div>
   </section>
 
-  <!-- ========== 詳細介紹 ========== -->
-  <section class="course-detail" id="kids" data-sec="兒童私人小班制" aria-labelledby="kids-title">
-    <h2 id="kids-title">兒童私人小班制</h2>
-    <div>
-      <p>小班或一對一，依孩子的年齡和程度安排內容。</p>
-      <dl class="cd-info">
-        <dt>適合</dt><dd>［待填：幾歲到幾歲、需不需要基礎］</dd>
-        <dt>人數</dt><dd>［待填：例如 1～4 人一班］</dd>
-        <dt>地區</dt><dd>台北（大安、內湖、萬華）</dd>
-        <dt>費用</dt><dd>依人數與堂數安排，請 LINE 詢問</dd>
-      </dl>
-      <a class="btn" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener">LINE 詢問</a>
-    </div>
-  </section>
-
-  <section class="course-detail" id="adult-private" data-sec="成人私人小班制" aria-labelledby="ap-title">
-    <h2 id="ap-title">成人私人小班制</h2>
-    <div>
-      <p>學特定動作、準備比賽，或為拍攝練動作。</p>
-      <dl class="cd-info">
-        <dt>適合</dt><dd>18 歲以上，有明確目標的人</dd>
-        <dt>人數</dt><dd>［待填：例如 1～3 人］</dd>
-        <dt>時間地點</dt><dd>［待填：例如雙方約定，台北市區］</dd>
-        <dt>費用</dt><dd>［待填］</dd>
-      </dl>
-      <a class="btn" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener">LINE 預約</a>
-    </div>
-  </section>
-
-  <section class="course-detail" id="adult-basic" data-sec="成人跑酷初階班" aria-labelledby="ab-title">
-    <h2 id="ab-title">成人跑酷初階班</h2>
-    <div>
-      <p>給零基礎的大人。內容：落地、翻滾、基本跳躍、撐躍、攀爬。</p>
-      <dl class="cd-info">
-        <dt>適合</dt><dd>零基礎、18 歲以上</dd>
-        <dt>時間</dt><dd>［待填］</dd>
-        <dt>地點</dt><dd>［待填］</dd>
-        <dt>費用</dt><dd>［待填］</dd>
-      </dl>
-      <a class="btn" href="https://jaygp5326-hub.github.io/Parkour-adult-class/" target="_blank" rel="noopener">看報名頁</a>
-    </div>
-  </section>
-
-  <section class="course-detail" id="workshop" data-sec="跑酷大師工作坊" aria-labelledby="ws-title">
-    <h2 id="ws-title">金牌特務 跑酷大師工作坊</h2>
-    <div>
-      <p>每 1～2 個月一場，給已經在練跑酷的人，一場一個主題。</p>
-      <dl class="cd-info">
-        <dt>適合</dt><dd>有跑酷基礎，或上過初階班</dd>
-        <dt>下一場</dt><dd>［待填：日期、地點、主題］</dd>
-        <dt>費用</dt><dd>［待填］</dd>
-      </dl>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf8Z9R6cItCw4rw631BNgeAFeXuZDV4eSiEGH9T6P-w4VlYKA/viewform" target="_blank" rel="noopener">填報名表</a>
-    </div>
-  </section>
-
-  <!-- 免費教學影片：內容在 data.js 的 tutorials -->
+  <!-- 3 免費教學影片：data.js 的 tutorials，顯示前 6 支 -->
   <section class="sec" id="free" data-sec="免費教學影片" aria-labelledby="free-title">
     <div class="sh"><h2 id="free-title">免費教學影片</h2><a class="more" href="https://www.youtube.com/@w.s_watchstep/search?query=%E8%B7%91%E9%85%B7%E6%95%99%E5%AD%B8%E7%B3%BB%E5%88%97" target="_blank" rel="noopener">到 YouTube 看整個系列</a></div>
     <div class="tut-grid" id="tutorials"></div>
-    <div class="btn-row" style="margin-top:20px"><button class="btn btn-ghost" type="button" id="tutorials-more">看全部</button></div>
   </section>
 
-  <!-- 常見問題 -->
+  <!-- 4 上課前常見問題：［待確認］的地方請主人補 -->
   <section class="sec" data-sec="常見問題" aria-labelledby="faq-title">
     <div class="sh"><h2 id="faq-title">上課前常見問題</h2></div>
     <ul class="faq">
-      <li><p class="q">完全沒運動習慣也可以上嗎？</p><p class="a">可以。初階班從落地和翻滾開始。</p></li>
-      <li><p class="q">要穿什麼？</p><p class="a">好活動的衣服和有抓地力的運動鞋。［待補充］</p></li>
+      <li><p class="q">完全沒運動習慣也可以上嗎？</p><p class="a">可以。初階班從落地和翻滾開始，一步一步來。</p></li>
+      <li><p class="q">幾歲可以開始學？</p><p class="a">兒童班依孩子的年齡和程度安排，成人初階班是 18 歲以上。［待確認：兒童班最小幾歲］</p></li>
+      <li><p class="q">女生、年紀比較大的人也可以學嗎？</p><p class="a">可以。我有指導女子選手的經驗，也有銀髮族課程，會依每個人的體能調整內容。</p></li>
       <li><p class="q">會不會很容易受傷？</p><p class="a">［待填：你的安全做法，例如暖身、分級、場地選擇］</p></li>
+      <li><p class="q">要穿什麼？</p><p class="a">好活動的衣服和有抓地力的運動鞋。［待補充］</p></li>
+      <li><p class="q">在哪裡上課？</p><p class="a">兒童班在台北大安、內湖、萬華。其他課程的地點寫在上面各課程的方案裡。</p></li>
+      <li><p class="q">費用怎麼算？</p><p class="a">兒童班依人數與堂數安排，請 LINE 詢問。成人課程請看上面各課程的方案。</p></li>
+      <li><p class="q">可以先體驗一堂嗎？</p><p class="a">［待確認：有沒有體驗課、怎麼報名］</p></li>
+      <li><p class="q">下雨怎麼辦？</p><p class="a">［待確認：改室內場地，還是延期補課］</p></li>
+      <li><p class="q">怎麼報名？</p><p class="a">成人初階班看報名頁，工作坊填報名表，其他課程直接 LINE 詢問。</p></li>
     </ul>
   </section>
 
-  <!-- 教學經歷：內容在 data.js 的 teaching -->
+  <!-- 5 教學經歷：data.js 的 teaching，依 type 分類 -->
   <section class="sec" id="teaching" data-sec="教學經歷" aria-labelledby="teaching-title">
     <div class="sh"><h2 id="teaching-title">教學經歷</h2></div>
-    <ul class="list" id="list-teaching"></ul>
+    <div class="teach-groups" id="teaching-groups"></div>
   </section>
 </main>
 
 <!-- ========== 頁尾（每頁相同） ========== -->
 <footer class="ft" data-sec="頁尾">
   <div class="wrap ft-in">
-    <a class="ft-cta" href="contact.html">聯絡方式</a>
+    <a class="ft-cta" href="contact.html">合作洽詢</a>
     <div class="icons">
       <a class="ic" href="mailto:jay.gp5326@gmail.com" aria-label="寄 Email：jay.gp5326@gmail.com" title="jay.gp5326@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       <a class="ic" href="https://www.instagram.com/xinjia.pk/" target="_blank" rel="noopener" aria-label="Instagram @xinjia.pk" title="Instagram @xinjia.pk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
       <a class="ic" href="https://www.youtube.com/@w.s_watchstep" target="_blank" rel="noopener" aria-label="YouTube 跑酷教學影片" title="YouTube 跑酷教學影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1.4-2.8-3-3C16.6 5 12 5 12 5s-4.6 0-7 .2c-1.6.2-2.8 1.4-3 3C1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1.4 2.8 3 3 2.4.2 7 .2 7 .2s4.6 0 7-.2c1.6-.2 2.8-1.4 3-3 .2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8zM10 9v6l5.2-3z" fill="currentColor" fill-rule="evenodd"/></svg></a>
+      <a class="ic" href="https://www.facebook.com/profile.php?id=61556639293844" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z" fill="currentColor"/></svg></a>
       <a class="ic" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener" aria-label="加 LINE 好友" title="加 LINE 好友"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.1 3.7 7.6 8.7 8.3.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.2C22.5 6.3 17.8 2.5 12 2.5z" fill="currentColor"/><text class="line-text" x="12" y="13.6" text-anchor="middle" font-size="6.4" font-weight="900" font-family="Arial, Helvetica, sans-serif" fill="#000">LINE</text></svg></a>
     </div>
     <p class="cp">© <span data-year>2026</span> 王信傑｜中華民國跑酷協會理事長</p>

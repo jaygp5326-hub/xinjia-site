@@ -95,10 +95,10 @@ window.SITE_DATA = {
   ],
 
   /* 照片牆：照片放 images/photos/，每張 200KB 以內。前 6 張會出現在首頁
-     { src: "images/photos/01.jpg", alt: "照片內容說明", caption: "（選填）地點或活動" } */
+     { src: "images/photos/01.jpg", alt: "照片內容說明" }（照片上不放文字） */
   photos: [
     { src: "images/photos/01.jpg", alt: "王信傑在藍天下跳躍" },
-    { src: "images/photos/02.jpg", alt: "王信傑在水泥牆上飛撲", caption: "HOKA Challenger 7 拍攝" },
+    { src: "images/photos/02.jpg", alt: "王信傑在水泥牆上飛撲" },
     { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱" },
     { src: "images/photos/04.jpg", alt: "王信傑在攀岩館" }
   ],
@@ -153,21 +153,22 @@ window.SITE_DATA = {
     { year: 2022, title: "全國跑酷大賽", place: "亞軍", url: "https://www.instagram.com/reel/CmawiBLqtcL/" }
   ],
 
-  /* 教學經歷（關於頁、課程頁） */
+  /* 教學經歷（課程頁）：type 是分類，順序看 teachingTypes */
+  teachingTypes: ["工作坊", "跑酷營隊", "選手指導", "體驗活動", "學校與機構"],
   teaching: [
-    { year: 2026, title: "移動島嶼 專業工作坊", url: "https://www.instagram.com/p/DVN3mJmEw1w/" },
-    { year: 2026, title: "淡江大學跑酷社 特約教師", url: "" },
-    { year: 2025, title: "成為全台女子跑酷冠軍計畫", url: "https://www.instagram.com/reel/DSSRxkEEiNA/" },
-    { year: 2025, title: "展賦自學團 專任跑酷教師", url: "https://www.facebook.com/share/r/1JejqC15jV/" },
-    { year: 2025, title: "士林紅石 跑酷抱石動態班", url: "" },
-    { year: 2025, title: "舊式凹豆｜跑酷體驗", url: "" },
-    { year: 2025, title: "玩野季｜跑酷體驗", url: "" },
-    { year: 2024, title: "跑酷與動態抱石訓練講座", url: "https://www.instagram.com/p/C888YZABRny/" },
-    { year: 2024, title: "哈柏露塔實驗小學 跑酷社團", url: "" },
-    { year: 2024, title: "街道小玩咖 跑酷體驗活動", url: "" },
-    { year: 2023, title: "桃園方圓幼兒園 跑酷體驗課", url: "" },
-    { year: 2022, title: "全國跑酷大賽兒童組冠軍（指導教練）", url: "" },
-    { year: 2022, title: "全台跑酷大交流 教練營", url: "" },
-    { year: 2022, title: "新光三越 兒童闖關", url: "" }
+    { year: 2026, type: "工作坊", title: "移動島嶼 專業工作坊", url: "https://www.instagram.com/p/DVN3mJmEw1w/" },
+    { year: 2026, type: "學校與機構", title: "淡江大學跑酷社 特約教師", url: "" },
+    { year: 2025, type: "選手指導", title: "成為全台女子跑酷冠軍計畫", url: "https://www.instagram.com/reel/DSSRxkEEiNA/" },
+    { year: 2025, type: "學校與機構", title: "展賦自學團 專任跑酷教師", url: "https://www.facebook.com/share/r/1JejqC15jV/" },
+    { year: 2025, type: "學校與機構", title: "士林紅石 跑酷抱石動態班", url: "" },
+    { year: 2025, type: "體驗活動", title: "舊式凹豆｜跑酷體驗", url: "" },
+    { year: 2025, type: "體驗活動", title: "玩野季｜跑酷體驗", url: "" },
+    { year: 2024, type: "工作坊", title: "跑酷與動態抱石訓練講座", url: "https://www.instagram.com/p/C888YZABRny/" },
+    { year: 2024, type: "學校與機構", title: "哈柏露塔實驗小學 跑酷社團", url: "" },
+    { year: 2024, type: "體驗活動", title: "街道小玩咖 跑酷體驗活動", url: "" },
+    { year: 2023, type: "體驗活動", title: "桃園方圓幼兒園 跑酷體驗課", url: "" },
+    { year: 2022, type: "選手指導", title: "全國跑酷大賽兒童組冠軍（指導教練）", url: "" },
+    { year: 2022, type: "跑酷營隊", title: "全台跑酷大交流 教練營", url: "" },
+    { year: 2022, type: "體驗活動", title: "新光三越 兒童闖關", url: "" }
   ]
 };
