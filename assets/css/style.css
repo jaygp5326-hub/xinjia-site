@@ -344,3 +344,36 @@ main { padding-bottom: 24px; }
 /* 手機封面寫死高度，並關掉頁面頂端的回彈拉伸 */
 @media (max-width: 700px) { .hero { height: 520px; aspect-ratio: auto; } }
 html, body { overscroll-behavior-y: none; }
+
+/* ===== 2026-12-12 第一批：圖示、照片放大、淡入 ===== */
+.ico { width: 1em; height: 1em; flex: none; display: inline-block; vertical-align: -0.14em; }
+/* 課程卡資訊列 */
+.cd-info dt { display: flex; align-items: center; gap: 8px; }
+.cd-info dt .ico { color: var(--y); width: 17px; height: 17px; }
+/* 合作項目：黃色方塊圖示 */
+.svc-ic { display: inline-grid; place-items: center; width: 44px; height: 44px; background: var(--y); color: #000; margin-bottom: 14px; }
+.svc-ic .ico { width: 24px; height: 24px; }
+/* 聯絡方式 */
+.contact-item .k { display: inline-flex; align-items: center; gap: 8px; }
+.contact-item .k .ico { width: 20px; height: 20px; }
+.contact-item .k .line-text { fill: var(--card); }
+/* 比賽成績：冠軍獎盃、亞軍獎牌 */
+.list .p { display: inline-flex; align-items: center; gap: 6px; }
+.p-ic { display: inline-flex; color: var(--y); }
+.p-ic .ico { width: 18px; height: 18px; }
+/* 影片卡：播放鍵 */
+.work-card, .tut-card { position: relative; }
+.play-badge { position: absolute; top: 12px; right: 12px; width: 44px; height: 32px; background: var(--y); pointer-events: none; }
+.play-badge::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #000; }
+.tut-card .play-badge { top: 8px; right: 8px; width: 36px; height: 26px; }
+/* 照片可點放大 */
+.photo-grid .photo > a { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.photo-grid .photo img { transition: transform .4s ease; }
+.photo-grid .photo > a:hover img { transform: scale(1.04); }
+.glightbox-container .gslide-external { background: #000; }
+.goverlay { background: rgba(0,0,0,.92); }
+/* 淡入：只做一次、很輕 */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .photo-grid .photo img { transition: none; } }
+.teach-group li > a { display: block; margin: -10px 0; padding: 10px 0; }
