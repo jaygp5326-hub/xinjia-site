@@ -24,13 +24,13 @@ window.SITE_DATA = {
 
   /* 作品分類：依「對方請我做什麼」分。key 對應下面 works 的 category
      brand    品牌找我拍的：廣告、形象片、社群業配
-     film     MV、短片、節目裡的演出或動作指導（role 寫角色）
+     film     商業拍攝：MV、短片、廣告裡的演出或動作指導（role 寫角色）
      show     現場表演
      media    節目、新聞、採訪
      creative 自己企劃拍攝的作品、短片比賽 */
   categories: {
     brand: "品牌合作",
-    film: "影視・動作指導",
+    film: "商業拍攝",
     show: "跑酷表演",
     media: "節目採訪",
     creative: "個人創作"

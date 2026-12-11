@@ -34,20 +34,19 @@
 </header>
 
 <main id="main" class="wrap">
-  <div class="page-head" data-sec="頁面標題"><h1>作品集</h1><p>品牌合作、影視與動作指導、跑酷表演、節目採訪和個人創作。點卡片看影片。</p></div>
+  <div class="page-head" data-sec="頁面標題"><h1>作品集</h1></div>
 
   <!-- 篩選按鈕和作品卡由 main.js 依 data.js 自動產生 -->
   <section data-sec="作品">
     <div class="filters" id="works-filters" role="group" aria-label="作品分類"></div>
     <div class="works-grid" id="works-grid"></div>
-    <div class="photo-grid wall" id="photo-wall" hidden></div>
     <noscript><p>這一頁需要開啟 JavaScript 才能顯示作品。</p></noscript>
   </section>
 
-  <!-- 長影片：內容在 data.js 的 longVideos，點了才載入 YouTube -->
-  <section class="sec" data-sec="長影片" aria-labelledby="films-title">
-    <div class="sh"><h2 id="films-title">長影片</h2></div>
-    <div class="video-grid" id="long-videos"></div>
+  <!-- 照片牆：data.js 的 photos 全部 -->
+  <section class="sec" id="photos" data-sec="照片牆" aria-labelledby="photos-title">
+    <div class="sh"><h2 id="photos-title">照片牆</h2></div>
+    <div class="photo-grid wall" id="photo-wall"></div>
   </section>
 </main>
 
@@ -61,7 +60,7 @@
       <a class="ic" href="https://www.youtube.com/@w.s_watchstep" target="_blank" rel="noopener" aria-label="YouTube 跑酷教學影片" title="YouTube 跑酷教學影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1.4-2.8-3-3C16.6 5 12 5 12 5s-4.6 0-7 .2c-1.6.2-2.8 1.4-3 3C1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1.4 2.8 3 3 2.4.2 7 .2 7 .2s4.6 0 7-.2c1.6-.2 2.8-1.4 3-3 .2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8zM10 9v6l5.2-3z" fill="currentColor" fill-rule="evenodd"/></svg></a>
       <a class="ic" href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener" aria-label="加 LINE 好友" title="加 LINE 好友"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 4.1 3.7 7.6 8.7 8.3.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6.1-3.6 8.3-6.2 1.5-1.7 2.3-3.4 2.3-5.2C22.5 6.3 17.8 2.5 12 2.5z" fill="currentColor"/><text class="line-text" x="12" y="13.6" text-anchor="middle" font-size="6.4" font-weight="900" font-family="Arial, Helvetica, sans-serif" fill="#000">LINE</text></svg></a>
     </div>
-    <p class="cp">© <span data-year>2026</span> 王信傑 Xinjia Wang｜中華民國跑酷協會理事長</p>
+    <p class="cp">© <span data-year>2026</span> 王信傑｜中華民國跑酷協會理事長</p>
   </div>
 </footer>
 

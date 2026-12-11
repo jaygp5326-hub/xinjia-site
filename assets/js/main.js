@@ -142,40 +142,38 @@
     document.getElementById("photos-home").hidden = false;
   }
 
-  /* 作品頁：全部＋篩選 */
+  /* 作品頁：分類篩選（預設先顯示商業拍攝）＋照片牆 */
+  var wall = document.getElementById("photo-wall");
+  if (wall && PHOTOS.length) renderPhotos(wall, PHOTOS);
+
   var allGrid = document.getElementById("works-grid");
   var filterBar = document.getElementById("works-filters");
   if (allGrid && DATA.works) {
     var sorted = DATA.works.slice().sort(function (a, b) { return b.year - a.year; });
-    var current = "all";
+    var current = CATS.film ? "film" : "all";
 
-    var wall = document.getElementById("photo-wall");
     function apply() {
-      var isPhotos = current === "photos";
-      allGrid.hidden = isPhotos;
-      if (wall) { wall.hidden = !isPhotos; if (isPhotos) renderPhotos(wall, PHOTOS); }
       var list = current === "all" ? sorted : sorted.filter(function (w) { return w.category === current; });
-      if (!isPhotos) renderWorks(allGrid, list);
+      renderWorks(allGrid, list);
       Array.prototype.forEach.call(filterBar.querySelectorAll(".chip"), function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-filter") === current ? "true" : "false");
       });
     }
 
     if (filterBar) {
-      var keys = ["all"].concat(Object.keys(CATS));
-      if (PHOTOS.length) keys.push("photos");
-      keys.forEach(function (k) {
-        var n = k === "all" ? sorted.length : k === "photos" ? PHOTOS.length : sorted.filter(function (w) { return w.category === k; }).length;
+      /* 順序：data.js categories 的順序，最後是「全部」 */
+      Object.keys(CATS).concat(["all"]).forEach(function (k) {
+        var n = k === "all" ? sorted.length : sorted.filter(function (w) { return w.category === k; }).length;
         var btn = el("button", { type: "button", className: "chip", "data-filter": k, "aria-pressed": "false" }, [
-          document.createTextNode(k === "all" ? "全部" : k === "photos" ? "照片牆" : CATS[k]),
+          document.createTextNode(k === "all" ? "全部" : CATS[k]),
           el("span", { className: "count", text: String(n) })
         ]);
         btn.addEventListener("click", function () { current = k; apply(); });
         filterBar.appendChild(btn);
       });
-      /* 網址帶 #commercial 這類分類時，直接切到那一類 */
+      /* 網址帶 #brand 這類分類時，直接切到那一類 */
       var fromHash = (location.hash || "").replace("#", "");
-      if (CATS[fromHash] || (fromHash === "photos" && PHOTOS.length)) current = fromHash;
+      if (CATS[fromHash] || fromHash === "all") current = fromHash;
     }
     apply();
   }
