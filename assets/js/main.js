@@ -69,7 +69,7 @@
     list.forEach(function (w) { container.appendChild(workCard(w)); });
   }
 
-  /* 首頁精選：作品精選（featured）＋品牌合作精選（featuredBrand） */
+  /* 首頁精選：商業作品（featured）＋品牌合作（featuredBrand） */
   var featured = document.getElementById("featured-grid");
   if (featured && DATA.works) {
     renderWorks(featured, DATA.works.filter(function (w) { return w.featured; }).slice(0, 3));
@@ -184,13 +184,16 @@
   function renderList(id, items, withPlace) {
     var ul = document.getElementById(id);
     if (!ul || !items) return;
+    var lastYear = null;
     items.forEach(function (it) {
       var row = el(it.url ? "a" : "div", { className: "row" + (it.highlight ? " hl" : "") });
       if (it.url) { row.href = it.url; row.target = "_blank"; row.rel = "noopener"; }
       row.appendChild(el("span", { className: "y", text: String(it.year) }));
       row.appendChild(el("span", { className: "t", text: it.title }));
       if (withPlace && it.place) row.appendChild(el("span", { className: "p", text: it.place }));
-      ul.appendChild(el("li", {}, [row]));
+      /* 同一年的第一列加 new-year：畫黃色分隔線、只顯示一次年份 */
+      ul.appendChild(el("li", { className: it.year !== lastYear ? "new-year" : "" }, [row]));
+      lastYear = it.year;
     });
   }
   renderList("list-results", DATA.results, true);

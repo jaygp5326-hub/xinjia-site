@@ -7,7 +7,7 @@
      url       連結（YouTube 會自動抓縮圖；IG 和其他網站顯示文字卡）
      thumb     （選填）自訂縮圖路徑，例如 "images/works/hoka.jpg"，會蓋過自動縮圖
      role      （選填）你在這個案子的角色，例如「動作指導」
-     featured  （選填）true = 首頁「作品精選」，選 3 個
+     featured  （選填）true = 首頁「商業作品」，選 3 個
      featuredBrand （選填）true = 首頁「品牌合作精選」，選 3 個
    ========================================================= */
 
@@ -36,7 +36,7 @@ window.SITE_DATA = {
     creative: "個人創作"
   },
 
-  /* 精選：featuredBrand = 首頁「品牌合作精選」3 個；featured = 首頁「作品精選」3 個 */
+  /* 精選：featuredBrand = 首頁「品牌合作」3 個；featured = 首頁「商業作品」3 個 */
   works: [
     /* ---------- 品牌合作 ---------- */
     { year: 2025, category: "brand", title: "藍光盾 手機保護貼", role: "社群短影音", url: "https://www.instagram.com/reel/DLuu88ax6W1/", featuredBrand: true },
@@ -56,9 +56,9 @@ window.SITE_DATA = {
     { year: 2022, category: "brand", title: "藍光盾 電競霧面保護貼", url: "https://www.youtube.com/watch?v=Qyp1xYGT1b0" },
 
     /* ---------- 影視・動作指導 ---------- */
-    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y" },
-    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w" },
-    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso" },
+    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y", featured: true },
+    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w", featured: true },
+    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso", featured: true },
 
     /* ---------- 節目採訪 ---------- */
     { year: 2026, category: "media", title: "客家電視台《自學，學到哪裡去》", url: "https://www.youtube.com/watch?v=s_96WbxhQd8" },
@@ -80,9 +80,9 @@ window.SITE_DATA = {
     { year: 2022, category: "show", title: "白晝之夜 跑酷工人命", url: "https://www.instagram.com/p/CjMolJ-L1Xq/" },
 
     /* ---------- 個人創作 ---------- */
-    { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE", featured: true },
-    { year: 2024, category: "creative", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/", featured: true },
-    { year: 2024, category: "creative", title: "My 2024 Parkour 年度回顧", role: "企劃・剪輯", url: "https://www.instagram.com/p/DEM3-vCzi7_/", featured: true },
+    { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },
+    { year: 2024, category: "creative", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/" },
+    { year: 2024, category: "creative", title: "My 2024 Parkour 年度回顧", role: "企劃・剪輯", url: "https://www.instagram.com/p/DEM3-vCzi7_/" },
     { year: 2025, category: "creative", title: "Lexus MY Film 短影片比賽", role: "短片比賽", url: "https://www.instagram.com/reel/DJwPsmZT5ft/" },
     { year: 2024, category: "creative", title: "MFA HONG KONG", url: "https://www.youtube.com/watch?v=1qkXNkKAqLY" },
     { year: 2024, category: "creative", title: "Red Bull 超越極限", url: "https://www.instagram.com/p/DBu6C1Uz0Z_/" },
