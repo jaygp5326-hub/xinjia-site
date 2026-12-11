@@ -301,20 +301,21 @@ main { padding-bottom: 24px; }
 .gb-mail span { font-size: 14px; font-weight: 700; }
 .gb-mail b { font-size: clamp(17px, 2vw, 21px); font-weight: 900; word-break: break-all; }
 .gb-mail:hover, .gb-mail:focus-visible { background: #fff; }
-/* 第五輪：寄信按鈕小一點、教學經歷字大一點、聯絡方式一行排完 */
-.gb-mail { padding: 14px 20px; gap: 2px; }
-.gb-mail span { font-size: 13px; }
-.gb-mail b { font-size: clamp(15px, 1.6vw, 17px); }
+/* 第五輪：教學經歷字大一點 */
 .teach-group h3 { font-size: 22px; }
 .teach-group li { font-size: 17px; }
 .teach-group li::before { top: 21px; }
-.contact-list { flex-direction: row; flex-wrap: wrap; gap: 0; border-top: 0; border-left: 5px solid var(--y); background: var(--card); padding: 6px 8px; }
-.contact-item { border-bottom: 0; padding: 4px 14px; gap: 8px; flex-wrap: nowrap; }
-.contact-item + .contact-item { border-left: 1px solid var(--line); }
-.contact-item .k { width: auto; }
-.contact-item a { font-size: 15px; }
-.contact-item .copy-btn { min-height: 32px; padding: 0 10px; font-size: 13px; }
-@media (max-width: 760px) {
-  .contact-list { flex-direction: column; padding: 4px 0; }
-  .contact-item + .contact-item { border-left: 0; border-top: 1px solid var(--line); }
+
+/* 聯絡方式：一行 5 張黃線卡 */
+.contact-list { display: grid; grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: 10px; border: 0; }
+.contact-item { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 18px 16px; background: var(--card); border: 0; border-top: 5px solid var(--y); transition: background-color .2s; }
+.contact-item .k { width: auto; font-size: 14px; font-weight: 900; color: var(--y); letter-spacing: .04em; }
+.contact-item a { font-size: 16px; font-weight: 900; min-height: 32px; text-decoration: none; word-break: break-all; }
+.contact-item a::after { content: ""; position: absolute; inset: 0; }
+.contact-item .copy-btn { position: absolute; z-index: 1; top: 12px; right: 12px; min-height: 30px; padding: 0 10px; border: 0; background: var(--y); color: #000; font: 900 13px var(--font); }
+.contact-item:hover, .contact-item:focus-within { background: #222; }
+.contact-item:hover a { color: var(--y); }
+@media (max-width: 900px) {
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-item:first-child { grid-column: 1 / -1; }
 }
