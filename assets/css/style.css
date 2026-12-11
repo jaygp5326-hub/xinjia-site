@@ -51,12 +51,12 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* ---------- 首頁大圖 ---------- */
-.hero { height: min(88vh, 760px); min-height: 520px; display: flex; align-items: flex-end; background: linear-gradient(to top, #000 4%, rgba(0,0,0,0) 55%), url(../../images/hero.jpg) 62% 40% / cover; }
+.hero { height: min(88vh, 760px); height: min(88svh, 760px); min-height: 520px; display: flex; align-items: flex-end; background: linear-gradient(to top, #000 4%, rgba(0,0,0,0) 55%), url(../../images/hero.jpg) 62% 40% / cover; }
 .hero-in { width: 100%; padding-bottom: 30px; }
 .hero h1 { font-size: clamp(30px, 3.6vw, 40px); font-weight: 900; line-height: 1.15; }
 .hero .tagline::after { content: ""; display: block; width: 56px; height: 5px; background: var(--y); margin-top: 14px; }
 .hero .tagline { margin-top: 8px; font-size: clamp(15px, 1.6vw, 18px); color: #E6E6E6; }
-@media (max-width: 700px) { .hero { background-position: 58% 50%; height: 72vh; } }
+@media (max-width: 700px) { .hero { background-position: 58% 50%; height: 72vh; height: 72svh; } }
 
 /* ---------- 內頁標題（小） ---------- */
 .page-head { padding: 40px 0 8px; }
