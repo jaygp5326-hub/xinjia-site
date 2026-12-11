@@ -138,25 +138,10 @@
   /* 作品頁：分類篩選（預設先顯示商業拍攝）＋照片牆 */
   var wall = document.getElementById("photo-wall");
   if (wall && PHOTOS.length) {
-    /* 照片牆：整塊是正方形，依照片數量換拼貼排法（最多 9 張） */
-    var LAYOUTS = {
-      1: ["a"],
-      2: ["a b", "a b"],
-      3: ["a a b", "a a b", "c c b"],
-      4: ["a a b", "a a c", "d d c"],
-      5: ["a a b", "a a c", "d e c"],
-      6: ["a a b", "a a c", "d e f"],
-      7: ["a a b c", "a a d d", "e f d d", "e g g g"],
-      8: ["a a b c", "a a d e", "f g g e", "f h h e"],
-      9: ["a b c", "d e f", "g h i"]
-    };
-    var list = PHOTOS.slice(0, 9);
+    /* 照片牆：每張照片在 data.js 用 area 指定位置（排法在 style.css） */
+    var list = PHOTOS.slice(0, 12);
     renderPhotos(wall, list);
-    var rows = LAYOUTS[list.length];
-    wall.style.gridTemplateAreas = rows.map(function (r) { return '"' + r + '"'; }).join(" ");
-    wall.style.gridTemplateColumns = "repeat(" + rows[0].split(" ").length + ", minmax(0, 1fr))";
-    wall.style.gridTemplateRows = "repeat(" + rows.length + ", minmax(0, 1fr))";
-    Array.prototype.forEach.call(wall.children, function (fig, i) { fig.style.gridArea = "abcdefghi"[i]; });
+    Array.prototype.forEach.call(wall.children, function (fig, i) { if (list[i].area) fig.style.gridArea = list[i].area; });
   }
 
   var allGrid = document.getElementById("works-grid");

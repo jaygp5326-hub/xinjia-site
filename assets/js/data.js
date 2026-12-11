@@ -95,18 +95,21 @@ window.SITE_DATA = {
   ],
 
   /* 照片牆：照片放 images/photos/，每張 200KB 以內。前 6 張會出現在首頁
-     { src: "images/photos/01.jpg", alt: "照片內容說明", pos: "臉的位置 左右% 上下%" }
-     照片上不放文字；pos 讓裁切時一定看得到臉。前 4 張：橫、橫、直、直 */
+     { src: "images/photos/01.jpg", alt: "照片內容說明", pos: "臉的位置 左右% 上下%", area: "照片牆位置 a～l" }
+     照片上不放文字；pos 讓裁切時一定看得到臉。前 4 張（首頁）：橫、橫、直、直。照片牆 12 格排法在 style.css .photo-grid.wall */
   photos: [
-    { src: "images/photos/01.jpg", alt: "王信傑在藍天下跳躍", pos: "56% 15%" },
-    { src: "images/photos/02.jpg", alt: "王信傑坐著微笑", pos: "37% 10%" },
-    { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱", pos: "73% 50%" },
-    { src: "images/photos/04.jpg", alt: "王信傑攀上鐵網", pos: "40% 28%" },
-    { src: "images/photos/05.jpg", alt: "王信傑做海廢手作", pos: "50% 15%" },
-    { src: "images/photos/06.jpg", alt: "王信傑戴帽子的半身照", pos: "45% 25%" },
-    { src: "images/photos/07.jpg", alt: "王信傑穿黑色運動衣", pos: "26% 18%" },
-    { src: "images/photos/08.jpg", alt: "王信傑在攀岩館", pos: "50% 30%" },
-    { src: "images/photos/09.jpg", alt: "王信傑穿西裝", pos: "50% 20%" }
+    { src: "images/photos/12.jpg", alt: "王信傑攀上鐵架", pos: "45% 19%", area: "a" },
+    { src: "images/photos/01.jpg", alt: "王信傑在藍天下跳躍", pos: "56% 15%", area: "i" },
+    { src: "images/photos/10.jpg", alt: "王信傑在比賽中跳躍", pos: "38% 24%", area: "b" },
+    { src: "images/photos/04.jpg", alt: "王信傑攀上鐵網", pos: "40% 28%", area: "c" },
+    { src: "images/photos/07.jpg", alt: "王信傑穿黑色運動衣", pos: "26% 18%", area: "d" },
+    { src: "images/photos/05.jpg", alt: "王信傑做海廢手作", pos: "50% 15%", area: "e" },
+    { src: "images/photos/09.jpg", alt: "王信傑穿西裝", pos: "50% 20%", area: "f" },
+    { src: "images/photos/06.jpg", alt: "王信傑戴帽子的半身照", pos: "45% 25%", area: "g" },
+    { src: "images/photos/11.jpg", alt: "王信傑的背影", pos: "50% 30%", area: "h" },
+    { src: "images/photos/02.jpg", alt: "王信傑坐著微笑", pos: "37% 10%", area: "j" },
+    { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱", pos: "73% 50%", area: "k" },
+    { src: "images/photos/08.jpg", alt: "王信傑在攀岩館", pos: "50% 30%", area: "l" }
   ],
 
   /* 跑酷長影片（關於頁）：想加就在這裡多一行，只支援 YouTube */
