@@ -298,3 +298,20 @@ main { padding-bottom: 24px; }
 .gb-mail span { font-size: 14px; font-weight: 700; }
 .gb-mail b { font-size: clamp(17px, 2vw, 21px); font-weight: 900; word-break: break-all; }
 .gb-mail:hover, .gb-mail:focus-visible { background: #fff; }
+/* 第五輪：寄信按鈕小一點、教學經歷字大一點、聯絡方式一行排完 */
+.gb-mail { padding: 14px 20px; gap: 2px; }
+.gb-mail span { font-size: 13px; }
+.gb-mail b { font-size: clamp(15px, 1.6vw, 17px); }
+.teach-group h3 { font-size: 22px; }
+.teach-group li { font-size: 17px; }
+.teach-group li::before { top: 21px; }
+.contact-list { flex-direction: row; flex-wrap: wrap; gap: 0; border-top: 0; border-left: 5px solid var(--y); background: var(--card); padding: 6px 8px; }
+.contact-item { border-bottom: 0; padding: 4px 14px; gap: 8px; flex-wrap: nowrap; }
+.contact-item + .contact-item { border-left: 1px solid var(--line); }
+.contact-item .k { width: auto; }
+.contact-item a { font-size: 15px; }
+.contact-item .copy-btn { min-height: 32px; padding: 0 10px; font-size: 13px; }
+@media (max-width: 760px) {
+  .contact-list { flex-direction: column; padding: 4px 0; }
+  .contact-item + .contact-item { border-left: 0; border-top: 1px solid var(--line); }
+}
