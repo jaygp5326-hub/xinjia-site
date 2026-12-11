@@ -319,3 +319,23 @@ main { padding-bottom: 24px; }
   .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-item:first-child { grid-column: 1 / -1; }
 }
+
+/* 2026-12-11 手機細節 */
+.menu-btn { width: 48px; height: 44px; padding: 0; border: 0; position: relative; }
+.menu-btn span { position: absolute; left: 11px; right: 11px; height: 3px; background: var(--w); transition: transform .2s, opacity .2s; }
+.menu-btn span:nth-child(1) { top: 13px; }
+.menu-btn span:nth-child(2) { top: 20.5px; }
+.menu-btn span:nth-child(3) { top: 28px; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+@media (max-width: 760px) { .nav-links a[aria-current="page"]:not(.nav-cta) { box-shadow: none; } }
+.m-br { display: none; }
+@media (max-width: 700px) {
+  .m-br { display: inline; }
+  .intro { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); align-items: stretch; }
+  .intro-pic { aspect-ratio: auto; min-height: 100%; }
+  .titles li { font-size: 15px; }
+}
+/* 課程卡、合作項目卡亮一點 */
+.course, .svc article { background: #202020; }

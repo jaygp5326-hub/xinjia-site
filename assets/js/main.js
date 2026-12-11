@@ -225,7 +225,7 @@
     menuBtn.addEventListener("click", function () {
       var open = navLinks.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      menuBtn.textContent = open ? "關閉" : "選單";
+      menuBtn.setAttribute("aria-label", open ? "關閉選單" : "打開選單");
     });
   }
 
