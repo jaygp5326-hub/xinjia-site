@@ -15,9 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/vendor/glightbox.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212b">
-<link rel="stylesheet" href="assets/css/fx.css?v=20261212b">
-<script src="assets/js/fx.js?v=20261212b"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/fx.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/mobile.css?v=20261224a">
+<script src="assets/js/fx.js?v=20261224a"></script>
 </head>
 <body data-page="home" class="home">
 <a class="skip-link" href="#main">跳到內容</a>
@@ -62,14 +63,15 @@
 
   <!-- 品牌合作：data.js 裡 featuredBrand: true 的 3 個 -->
   <section class="sec" data-sec="品牌合作" aria-labelledby="brand-title">
-    <div class="sh"><h2 id="brand-title">品牌合作</h2><a class="more" href="works.html#brand">完整作品集</a></div>
+    <div class="sh"><h2 id="brand-title"><span class="pc">品牌合作</span><span class="mo">作品</span></h2><a class="more" href="works.html#brand">完整作品集</a></div>
     <div class="works-grid" id="brand-grid"></div>
   </section>
 
   <!-- 商業作品：data.js 裡 featured: true 的 3 個 -->
-  <section class="sec" data-sec="商業作品" aria-labelledby="featured-title">
+  <section class="sec sec-film" data-sec="商業作品" aria-labelledby="featured-title">
     <div class="sh"><h2 id="featured-title">商業作品</h2><a class="more" href="works.html">完整作品集</a></div>
     <div class="works-grid" id="featured-grid"></div>
+    <a class="more mo" href="works.html#photos">看照片牆</a>
   </section>
 
   <!-- 照片集錦：data.js 的 photos 前 4 張 -->
@@ -105,8 +107,15 @@
   </div>
 </footer>
 
+<!-- ========== 手機底部固定列（只有手機顯示） ========== -->
+<nav class="mbar" data-sec="底部按鈕" aria-label="快速按鈕">
+  <a href="courses.html">看課程</a>
+  <a class="main" href="contact.html">合作洽詢</a>
+</nav>
+
 <script src="assets/vendor/glightbox.min.js"></script>
-<script src="assets/js/data.js?v=20261212b"></script>
-<script src="assets/js/main.js?v=20261212b"></script>
+<script src="assets/js/data.js?v=20261224a"></script>
+<script src="assets/js/main.js?v=20261224a"></script>
+<script src="assets/js/mobile.js?v=20261224a"></script>
 </body>
 </html>

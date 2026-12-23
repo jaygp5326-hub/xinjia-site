@@ -53,6 +53,7 @@
 └── CLAUDE.md
 ```
 
+- 2026-12-24 手機精簡版（700px 以下）：樣式 assets/css/mobile.css、動作 assets/js/mobile.js。底部固定列 5 頁各一份；「看更多」在 main.js 的 addMore；合作洽詢點方塊滑出案例，代表作品在 data.js 的 works 加 svc。電腦版不受影響。
 - **內容改 data.js，樣式改 style.css，不要把資料寫死在 HTML。**
 - 2026-12-10 改版：作品分類改成「對方請我做什麼」：brand 品牌合作／film 影視・動作指導（MV 動作指導放這，role 寫角色）／show 跑酷表演／media 節目採訪／creative 個人創作。
   首頁有兩組精選：`featuredBrand: true`（品牌合作精選 3 個）、`featured: true`（作品精選 3 個）。

@@ -93,6 +93,21 @@
     list.forEach(function (w) { container.appendChild(workCard(w)); });
   }
 
+  /* 看更多：第 limit 個之後先收起來（只有手機會收，樣式在 mobile.css） */
+  function addMore(box, items, isExtra) {
+    var btn = box.nextElementSibling;
+    if (!btn || !btn.classList.contains("more-btn")) {
+      btn = el("button", { type: "button", className: "more-btn", text: "看更多" });
+      btn.addEventListener("click", function () { box.classList.add("show-all"); btn.hidden = true; });
+      box.parentNode.insertBefore(btn, box.nextSibling);
+    }
+    var extra = 0;
+    Array.prototype.forEach.call(items, function (node, i) { if (isExtra(i)) { node.classList.add("is-more"); extra++; } });
+    box.classList.remove("show-all");
+    box.classList.toggle("has-more", extra > 0);
+    btn.hidden = extra === 0;
+  }
+
   /* 首頁精選：商業作品（featured）＋品牌合作（featuredBrand） */
   var featured = document.getElementById("featured-grid");
   if (featured && DATA.works) {
@@ -168,8 +183,11 @@
     var list = PHOTOS.slice(0, 12);
     renderPhotos(wall, list);
     Array.prototype.forEach.call(wall.children, function (fig, i) { if (list[i].area) fig.style.gridArea = list[i].area; });
+    /* 手機先顯示 a～f 這 6 張 */
+    addMore(wall, wall.children, function (i) { return "abcdef".indexOf(list[i].area) < 0; });
   }
 
+  var lightbox = null;
   var allGrid = document.getElementById("works-grid");
   var filterBar = document.getElementById("works-filters");
   if (allGrid && DATA.works) {
@@ -179,6 +197,8 @@
     function apply() {
       var list = current === "all" ? sorted : sorted.filter(function (w) { return w.category === current; });
       renderWorks(allGrid, list);
+      addMore(allGrid, allGrid.children, function (i) { return i >= 6; });
+      if (lightbox) lightbox.reload();   /* 換分類後，新的影片卡也要能在站內播放 */
       Array.prototype.forEach.call(filterBar.querySelectorAll(".chip"), function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-filter") === current ? "true" : "false");
       });
@@ -222,6 +242,8 @@
     });
   }
   renderList("list-results", DATA.results, true);
+  var resultBox = document.getElementById("list-results");
+  if (resultBox) addMore(resultBox, resultBox.children, function (i) { return i >= 5; });
   renderList("list-teaching", DATA.teaching, false);
 
   /* 教學經歷：依 type 分類 */
@@ -315,7 +337,7 @@
 
   /* ---------- 照片放大、影片站內播放 ---------- */
   if (window.GLightbox) {
-    GLightbox({ selector: ".glightbox", touchNavigation: true, loop: true, width: "960px", height: "540px", videosWidth: "960px" });
+    lightbox = GLightbox({ selector: ".glightbox", touchNavigation: true, loop: true, width: "960px", height: "540px", videosWidth: "960px" });
   }
 
   /* ---------- 卡片和照片輕輕淡入（手機開「減少動態」就不做） ---------- */

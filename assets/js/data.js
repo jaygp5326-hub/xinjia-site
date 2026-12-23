@@ -8,6 +8,8 @@
      thumb     （選填）自訂縮圖路徑，例如 "images/works/hoka.jpg"，會蓋過自動縮圖
      role      （選填）你在這個案子的角色，例如「動作指導」
      featured  （選填）true = 首頁「商業作品」，選 3 個
+     svc       （選填）合作洽詢頁手機版點開項目時的代表作品：
+               commercial 商業拍攝／stunt 動作指導／brand 品牌合作／show 表演／media 節目媒體
      featuredBrand （選填）true = 首頁「品牌合作精選」，選 3 個
    ========================================================= */
 
@@ -39,45 +41,45 @@ window.SITE_DATA = {
   /* 精選：featuredBrand = 首頁「品牌合作」3 個；featured = 首頁「商業作品」3 個 */
   works: [
     /* ---------- 品牌合作 ---------- */
-    { year: 2025, category: "brand", title: "藍光盾 手機保護貼", role: "社群短影音", url: "https://www.instagram.com/reel/DLuu88ax6W1/", featuredBrand: true },
-    { year: 2024, category: "brand", title: "果果能量 蛋白能量飲", role: "社群短影音", url: "https://www.instagram.com/reel/C8J2Kf5PR1l/", featuredBrand: true },
-    { year: 2022, category: "brand", title: "Tumaz Apparel 都會長褲", role: "廣告演出", url: "https://www.youtube.com/watch?v=g4PjPm6A1Z4", featuredBrand: true },
+    { year: 2025, category: "brand", title: "藍光盾 手機保護貼", role: "社群短影音", url: "https://www.instagram.com/reel/DLuu88ax6W1/", featuredBrand: true, svc: "brand" },
+    { year: 2024, category: "brand", title: "果果能量 蛋白能量飲", role: "社群短影音", url: "https://www.instagram.com/reel/C8J2Kf5PR1l/", featuredBrand: true, svc: "brand" },
+    { year: 2022, category: "brand", title: "Tumaz Apparel 都會長褲", role: "廣告演出", url: "https://www.youtube.com/watch?v=g4PjPm6A1Z4", featuredBrand: true, svc: "commercial" },
     { year: 2026, category: "brand", title: "汐止跑酷公園 安全介紹", url: "https://www.youtube.com/watch?v=TusZK2Rnib0" },
     { year: 2025, category: "brand", title: "Horizens 熊熊去哪兒 冒險篇", url: "https://www.youtube.com/watch?v=a_3EpXZ-IRg" },
     { year: 2024, category: "brand", title: "T-Rex Ultra 軍規 GPS 運動手錶", role: "社群短影音", url: "https://www.instagram.com/p/C01Gd59PUQy/" },
-    { year: 2024, category: "brand", title: "VOUX Reboot 甦活機能系列", role: "社群短影音", url: "https://www.instagram.com/reel/C4c2DG-vWtj/" },
-    { year: 2024, category: "brand", title: "Pisooka X 肌肉放鬆迷你按摩槍", role: "社群短影音", url: "https://www.instagram.com/reel/C5DlvZVvCVL/" },
-    { year: 2023, category: "brand", title: "Dcard Taiwan《兔人》", url: "https://www.youtube.com/watch?v=EYzOijTgbuA" },
+    { year: 2024, category: "brand", title: "VOUX Reboot 甦活機能系列", role: "社群短影音", url: "https://www.instagram.com/reel/C4c2DG-vWtj/", svc: "brand" },
+    { year: 2024, category: "brand", title: "Pisooka X 肌肉放鬆迷你按摩槍", role: "社群短影音", url: "https://www.instagram.com/reel/C5DlvZVvCVL/", svc: "brand" },
+    { year: 2023, category: "brand", title: "Dcard Taiwan《兔人》", url: "https://www.youtube.com/watch?v=EYzOijTgbuA", svc: "commercial" },
     { year: 2023, category: "brand", title: "高彈球 魔術方塊版", url: "https://www.youtube.com/watch?v=OtJaHFuEz4o" },
-    { year: 2023, category: "brand", title: "Horizons｜Surrounded by Horizons", url: "https://www.youtube.com/watch?v=qTAYus33PQk" },
+    { year: 2023, category: "brand", title: "Horizons｜Surrounded by Horizons", url: "https://www.youtube.com/watch?v=qTAYus33PQk", svc: "commercial" },
     { year: 2022, category: "brand", title: "Hoka Challenger 7 越野跑鞋", url: "https://www.outsiders.com.tw/post/20084" },
-    { year: 2022, category: "brand", title: "非常G車 越野電動自行車", url: "https://www.youtube.com/watch?v=fte3F1VQPOQ" },
+    { year: 2022, category: "brand", title: "非常G車 越野電動自行車", url: "https://www.youtube.com/watch?v=fte3F1VQPOQ", svc: "commercial" },
     { year: 2022, category: "brand", title: "1Percent_me 形象影片", url: "https://www.youtube.com/watch?v=Llq4PM_Y0CQ" },
     { year: 2022, category: "brand", title: "藍光盾 電競霧面保護貼", url: "https://www.youtube.com/watch?v=Qyp1xYGT1b0" },
 
     /* ---------- 影視・動作指導 ---------- */
-    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y", featured: true },
-    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w", featured: true },
-    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso", featured: true },
+    { year: 2026, category: "film", title: "黃奇斌〈揣無自己彼單純的心〉MV", role: "動作指導", url: "https://www.youtube.com/watch?v=5ki3c8Szt7Y", featured: true, svc: "stunt" },
+    { year: 2023, category: "film", title: "火把音樂〈奪回這世代〉MV", role: "演出", url: "https://www.youtube.com/watch?v=Ffb1YlNp_5w", featured: true, svc: "stunt" },
+    { year: 2023, category: "film", title: "葉式特工 活屍樂園", role: "演出", url: "https://www.youtube.com/watch?v=Aj7P13k_nso", featured: true, svc: "stunt" },
 
     /* ---------- 節目採訪 ---------- */
-    { year: 2026, category: "media", title: "客家電視台《自學，學到哪裡去》", url: "https://www.youtube.com/watch?v=s_96WbxhQd8" },
-    { year: 2025, category: "media", title: "台灣體能王", url: "https://www.youtube.com/watch?v=O-tVEHVzv4U" },
+    { year: 2026, category: "media", title: "客家電視台《自學，學到哪裡去》", url: "https://www.youtube.com/watch?v=s_96WbxhQd8", svc: "media" },
+    { year: 2025, category: "media", title: "台灣體能王", url: "https://www.youtube.com/watch?v=O-tVEHVzv4U", svc: "media" },
     { year: 2025, category: "media", title: "即新聞 人物專訪", url: "https://www.facebook.com/share/v/16isDe59CP/" },
     { year: 2025, category: "media", title: "用力生活人物誌", url: "https://www.instagram.com/p/DODh1vLk6Sx/" },
-    { year: 2024, category: "media", title: "綜藝大集合 官兵抓添丁冠軍", url: "https://www.youtube.com/watch?v=bSt1kWzrq_I" },
+    { year: 2024, category: "media", title: "綜藝大集合 官兵抓添丁冠軍", url: "https://www.youtube.com/watch?v=bSt1kWzrq_I", svc: "media" },
     { year: 2024, category: "media", title: "VOUX 主題企劃", url: "https://www.voux.com.tw/blog.ftl?bCode=BS-RUN" },
     { year: 2024, category: "media", title: "Lexus MY Film 前 60 強頒獎典禮", url: "https://www.instagram.com/stories/highlights/18054753838712088/" },
-    { year: 2023, category: "media", title: "吳宗憲《小明星大跟班》", url: "https://www.youtube.com/watch?v=FPSAVaYOBt8" },
+    { year: 2023, category: "media", title: "吳宗憲《小明星大跟班》", url: "https://www.youtube.com/watch?v=FPSAVaYOBt8", svc: "media" },
     { year: 2023, category: "media", title: "543 潮週娛玩 潮野派", url: "https://www.youtube.com/watch?v=bozHJ4DHU4A" },
 
     /* ---------- 跑酷表演 ---------- */
     { year: 2025, category: "show", title: "淡江大學跑酷社 招生表演", url: "" },
-    { year: 2023, category: "show", title: "西門電影公園 遊戲方程式", url: "https://www.youtube.com/watch?v=IgP2VkoyhC0" },
+    { year: 2023, category: "show", title: "西門電影公園 遊戲方程式", url: "https://www.youtube.com/watch?v=IgP2VkoyhC0", svc: "show" },
     { year: 2023, category: "show", title: "西門電影公園 人生沒有一套標準", url: "https://www.youtube.com/watch?v=D5nc94ZhafE" },
     { year: 2023, category: "show", title: "移動進行式 stay with us", url: "https://www.youtube.com/watch?v=EPoFnaFG07o" },
-    { year: 2022, category: "show", title: "松菸水水劇場節 當代跑酷", url: "https://www.youtube.com/watch?v=wOmqpQqupG4" },
-    { year: 2022, category: "show", title: "白晝之夜 跑酷工人命", url: "https://www.instagram.com/p/CjMolJ-L1Xq/" },
+    { year: 2022, category: "show", title: "松菸水水劇場節 當代跑酷", url: "https://www.youtube.com/watch?v=wOmqpQqupG4", svc: "show" },
+    { year: 2022, category: "show", title: "白晝之夜 跑酷工人命", url: "https://www.instagram.com/p/CjMolJ-L1Xq/", svc: "show" },
 
     /* ---------- 個人創作 ---------- */
     { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },
