@@ -118,7 +118,6 @@
 5. 2022 那支保護貼原本寫「藍光頓」，模板已改成「藍光盾」，請確認。
 6. 世界錦標賽（捷克 Brno）的成績要不要加進 data.js 的 results？
 7. 合作洽詢表單目前是「打開訪客的 Email 程式」。要不要改成 Formspree（免費、直接寄到信箱）或 Google 表單？
-8. 網域：用 GitHub 免費網址，還是買自己的網域（例如 xinjia.tw，一年約 NT$500～1,000）？
 9. 舊的 Portaly 頁面要保留、改成只放一個連結到新網站，還是關掉？IG 簡介連結要換成新網址。
 
 ## 10. 建議工作順序（每步做完給主人看）
@@ -143,7 +142,7 @@
 2. 建 repo、push 到 main。
 3. Settings → Pages → Source 選 `Deploy from a branch`，branch `main`、資料夾 `/ (root)`。
 4. 等 1～2 分鐘，打開網址檢查 5 頁。
-5. 要用自己的網域：在根目錄加 `CNAME` 檔，網域商那邊設 DNS，再到 Settings → Pages 填網域並勾 Enforce HTTPS。
+5. 已用自己的網域（2026-12-26）：**xinjiapk.com**（Cloudflare 註冊，DNS 指向 GitHub Pages，根目錄 `CNAME` 檔）。成人初階班報名頁在 **class.xinjiapk.com**（Parkour-adult-class repo）。
 
 ## 12. 完成前檢查清單
 
