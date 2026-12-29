@@ -50,7 +50,7 @@
 
   /* ---------- 作品卡 ---------- */
   /* YouTube 連結：點了在網頁裡播放（GLightbox），不用跳到 YouTube */
-  /* IG 連結：取出貼文代碼，點了在網頁裡跳出 IG 的嵌入播放器 */
+  /* IG 連結：2026-12-29 主人說電腦版跳出視窗有問題，改回一般連結（開新分頁） */
   function igPost(url) {
     var m = (url || "").match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/);
     if (!m) return null;
@@ -60,17 +60,11 @@
   function lightboxVideo(a, url) {
     if (!window.GLightbox) return;
     var id = youtubeId(url);
-    var ig = igPost(url);
     if (id) {
       a.href = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
       a.setAttribute("data-gallery", "videos");
-    } else if (ig) {
-      a.href = "https://www.instagram.com/" + ig.kind + "/" + ig.code + "/embed/";
-      a.setAttribute("data-gallery", "ig");
-      a.setAttribute("data-width", "420px");
-      a.setAttribute("data-height", "92vh");
     } else {
-      return; /* FB、其他網站：照舊開新分頁 */
+      return; /* IG、FB、其他網站：開新分頁 */
     }
     a.removeAttribute("target");
     a.classList.add("glightbox", "is-video");

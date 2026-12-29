@@ -40,7 +40,7 @@ window.SITE_DATA = {
   works: [
     /* ---------- 品牌合作 ---------- */
     { year: 2026, category: "brand", title: "GVAST 防雨電動滑板車", role: "社群短影音", url: "https://www.instagram.com/reel/DdX2PCZT24R/", featuredBrand: true },
-    { year: 2026, category: "brand", title: "Golab × DJI Pocket", role: "社群短影音", url: "https://www.instagram.com/reel/Dejkoqwz7Eb/" },
+    { year: 2026, category: "brand", title: "跑酷世界盃 X DJI Pocket", role: "社群短影音", url: "https://www.instagram.com/reel/Dejkoqwz7Eb/" },
     { year: 2024, category: "brand", title: "AIPRE AI 精準高蛋白", role: "社群短影音", url: "https://www.instagram.com/p/DDZZxMfzcoi/" },
     { year: 2025, category: "brand", title: "藍光盾 手機保護貼", role: "社群短影音", url: "https://www.instagram.com/reel/DLuu88ax6W1/", featuredBrand: true },
     { year: 2024, category: "brand", title: "果果能量 蛋白能量飲", role: "社群短影音", url: "https://www.instagram.com/reel/C8J2Kf5PR1l/", featuredBrand: true },
@@ -158,8 +158,8 @@ window.SITE_DATA = {
 
   /* 比賽成績與重要經歷（關於頁、首頁戰績條） */
   results: [
-    { year: 2026, title: "跑酷亞洲盃 速度賽", place: "亞軍", highlight: true, url: "https://www.instagram.com/reel/DYCyaajz746/" },
-    { year: 2026, title: "TheNextLevel 技巧賽", place: "亞軍", url: "https://www.instagram.com/reel/DaPRuT0zjkq/" },
+    { year: 2026, title: "跑酷亞洲盃 speed", place: "亞軍", highlight: true, url: "https://www.instagram.com/reel/DYCyaajz746/" },
+    { year: 2026, title: "TheNextLevel skill", place: "亞軍", url: "https://www.instagram.com/reel/DaPRuT0zjkq/" },
     { year: 2025, title: "韓國 Way to the Top 大賽", place: "亞軍", highlight: true, url: "https://www.instagram.com/reel/DKzAnTKzBJr/" },
     { year: 2025, title: "全台跑酷大交流", place: "主辦人", url: "https://www.instagram.com/reel/DPya9L7E5Qp/" },
     { year: 2024, title: "全國跑酷大賽", place: "冠軍", highlight: true, url: "https://www.instagram.com/reel/DDUQJtAzrb2/" },
