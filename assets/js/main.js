@@ -359,3 +359,38 @@
     });
   }
 })();
+
+/* 課程卡：點卡片或「看完整方案」跳出詳細方案視窗（內容在 courses.html 的 template） */
+(function () {
+  var modal = document.getElementById("course-modal");
+  if (!modal) return;
+  var body = modal.querySelector(".cmodal-body");
+  var closeBtn = modal.querySelector(".cmodal-x");
+  var lastFocus = null;
+  function open(id) {
+    var t = document.getElementById(id);
+    if (!t) return;
+    body.innerHTML = "";
+    body.appendChild(t.content.cloneNode(true));
+    var h = body.querySelector("h3");
+    if (h) h.id = "cmodal-title";
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    closeBtn.focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus) lastFocus.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".course[data-detail]"), function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return; /* 報名、LINE 按鈕照常 */
+      open(card.getAttribute("data-detail"));
+    });
+  });
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
+})();

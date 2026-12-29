@@ -114,7 +114,7 @@ window.SITE_DATA = {
     { src: "images/photos/05.jpg", alt: "王信傑做海廢手作", pos: "50% 15%", area: "e" },
     { src: "images/photos/09.jpg", alt: "王信傑穿西裝", pos: "50% 20%", area: "f" },
     { src: "images/photos/06.jpg", alt: "王信傑戴帽子的半身照", pos: "45% 25%", area: "g" },
-    { src: "images/photos/11.jpg", alt: "王信傑的背影", pos: "50% 30%", area: "h" },
+    { src: "images/photos/11.jpg", alt: "王信傑在攀岩牆上攀爬", pos: "35% 25%", area: "h" },
     { src: "images/photos/02.jpg", alt: "王信傑坐著微笑", pos: "37% 10%", area: "j" },
     { src: "images/photos/03.jpg", alt: "王信傑在比賽中翻越跳箱", pos: "73% 50%", area: "k" },
     { src: "images/photos/08.jpg", alt: "王信傑在攀岩館", pos: "50% 30%", area: "l" }
@@ -175,6 +175,7 @@ window.SITE_DATA = {
   teaching: [
     { year: 2026, type: "工作坊", title: "新加坡 TheNextLevel 工作坊", url: "https://www.instagram.com/p/DZcVtZbCXf2/" },
     { year: 2026, type: "工作坊", title: "金牌特務 跑酷大師工作坊", url: "" },
+    { year: 2026, type: "跑酷營隊", title: "蘆洲運動中心 跑酷營隊", url: "" },
     { year: 2026, type: "跑酷營隊", title: "樹林跑酷營隊", url: "https://www.instagram.com/p/DhDOEaKhPa0/" },
     { year: 2026, type: "跑酷營隊", title: "華砇實驗教育機構 暑期跑酷探索營", url: "https://www.instagram.com/p/DXymvXrHPax/" },
     { year: 2026, type: "體驗活動", title: "樹林運動中心 聖誕跑酷去", url: "https://www.instagram.com/reel/DhKGrOnhGGb/" },

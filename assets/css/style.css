@@ -138,7 +138,7 @@ main { padding-bottom: 24px; }
 
 /* ---------- 關於頁 ---------- */
 .about-top { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-top: 28px; }
-.about-pic { aspect-ratio: 4 / 5; background: url(../../images/portrait.jpg) center 20% / cover; }
+.about-pic { aspect-ratio: 4 / 5; background: url(../../images/portrait-about.jpg) center 30% / cover; }
 .about-top h2 { font-size: clamp(28px, 3.2vw, 36px); font-weight: 900; }
 .about-top .one { margin-top: 8px; font-weight: 700; }
 .about-top p + p { margin-top: 14px; }
@@ -383,3 +383,28 @@ html, body { overscroll-behavior-y: none; }
 .faq-scroll::-webkit-scrollbar { width: 6px; }
 .faq-scroll::-webkit-scrollbar-thumb { background: var(--y); }
 @media (max-width: 640px) { .faq-scroll { max-height: 360px; } }
+
+/* 課程卡：看完整方案按鈕＋跳出視窗（黑白黃、方角） */
+.course { cursor: pointer; }
+.course-act { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn-ghost { min-height: 44px; padding: 0 18px; background: transparent; color: var(--t, #F2F2F0); border: 1px solid currentColor; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.btn-ghost:hover { color: var(--y); }
+.cmodal { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); }
+.cmodal[hidden] { display: none; }
+.cmodal-box { position: relative; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; background: #1A1A1A; border-top: 5px solid var(--y); padding: 32px 28px 28px; animation: cm-in .2s ease; }
+@keyframes cm-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.cmodal-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; background: #2A2A2A; color: #fff; border: 0; font-size: 18px; cursor: pointer; }
+.cmodal-x:hover { background: var(--y); color: #000; }
+.cmodal-body .m-fit { color: var(--y); font-size: 14px; font-weight: 700; margin: 0 0 6px; padding-right: 48px; }
+.cmodal-body h3 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 900; line-height: 1.3; margin: 0 48px 10px 0; }
+.cmodal-body h4 { font-size: 16px; font-weight: 900; color: var(--y); margin: 22px 0 8px; }
+.cmodal-body p, .cmodal-body li { color: #D6D6D6; line-height: 1.75; }
+.cmodal-body ul { margin: 0; padding-left: 1.2em; }
+.cmodal-body .m-note { font-size: 14px; color: var(--g); margin-top: 8px; }
+.cmodal-body .btn { margin-top: 24px; display: inline-flex; }
+.ptable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px; }
+.ptable th { text-align: right; color: var(--g); font-weight: 500; padding: 8px 6px; border-bottom: 1px solid #333; white-space: nowrap; }
+.ptable td { text-align: right; padding: 9px 6px; border-bottom: 1px solid #2A2A2A; white-space: nowrap; color: #F2F2F0; }
+.ptable th:first-child, .ptable td:first-child { text-align: left; }
+@media (max-width: 480px) { .cmodal-box { padding: 28px 18px 22px; } .ptable { font-size: 13px; } .ptable th, .ptable td { padding: 8px 3px; } }
+body.modal-open { overflow: hidden; }
