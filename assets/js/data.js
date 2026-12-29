@@ -89,9 +89,9 @@ window.SITE_DATA = {
     /* ---------- 個人創作 ---------- */
     { year: 2026, category: "creative", title: "穿越機 FPV × 跑酷", url: "https://www.instagram.com/reel/DfNWjPGzAZq/" },
     { year: 2026, category: "creative", title: "跑酷形象影片", role: "企劃・演出", url: "https://www.youtube.com/watch?v=hhQ3OvZDypE" },
-    { year: 2024, category: "creative", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/" },
+    { year: 2024, category: "film", title: "Lexus MY Film〈挑戰自我〉前 60 強", role: "短片比賽", url: "https://www.instagram.com/reel/C6lhxF9Ppy3/" },
     { year: 2024, category: "creative", title: "My 2024 Parkour 年度回顧", role: "企劃・剪輯", url: "https://www.instagram.com/p/DEM3-vCzi7_/" },
-    { year: 2025, category: "creative", title: "Lexus MY Film 短影片比賽", role: "短片比賽", url: "https://www.instagram.com/reel/DJwPsmZT5ft/" },
+    { year: 2025, category: "brand", title: "Lexus MY Film 短影片比賽", role: "短片比賽", url: "https://www.instagram.com/reel/DJwPsmZT5ft/" },
     { year: 2024, category: "creative", title: "MFA HONG KONG", url: "https://www.youtube.com/watch?v=1qkXNkKAqLY" },
     { year: 2024, category: "creative", title: "Red Bull 超越極限", url: "https://www.instagram.com/p/DBu6C1Uz0Z_/" },
     { year: 2024, category: "creative", title: "MFA Drop Out Project", url: "https://www.youtube.com/watch?v=c2OVQf1ipSQ" },
