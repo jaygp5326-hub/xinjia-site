@@ -377,3 +377,9 @@ html, body { overscroll-behavior-y: none; }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .photo-grid .photo img { transition: none; } }
 .teach-group li > a { display: block; margin: -10px 0; padding: 10px 0; }
+
+/* 常見問題：固定高度的小區塊，裡面上下滑動 */
+.faq-scroll { max-height: 440px; overflow-y: auto; overscroll-behavior: contain; padding-right: 12px; border-top: 1px solid #2A2A2A; border-bottom: 1px solid #2A2A2A; scrollbar-width: thin; scrollbar-color: var(--y) transparent; }
+.faq-scroll::-webkit-scrollbar { width: 6px; }
+.faq-scroll::-webkit-scrollbar-thumb { background: var(--y); }
+@media (max-width: 640px) { .faq-scroll { max-height: 360px; } }

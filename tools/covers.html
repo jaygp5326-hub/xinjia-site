@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>作品封面工具</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* 網站同一套黑白黃：黑底、深灰列、黃色只給主要按鈕和進度 */
+:root { --bg:#0B0B0B; --card:#161616; --line:#2A2A2A; --t:#F2F2F0; --g:#9A9A96; --y:#FFD60A; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--t); font: 16px/1.6 "Noto Sans TC", system-ui, sans-serif; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 140px; }
+h1 { margin: 0; font-size: 36px; font-weight: 900; }
+.lead { color: var(--g); margin: 8px 0 0; }
+ol.how { margin: 24px 0 0; padding-left: 1.3em; color: var(--t); }
+ol.how li { padding: 3px 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; }
+.tabs button { min-height: 44px; padding: 0 18px; background: transparent; color: var(--t); border: 1px solid var(--line); font: 700 15px inherit; font-family: inherit; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--t); color: #000; border-color: var(--t); }
+.row { display: grid; grid-template-columns: 240px minmax(0,1fr) auto; gap: 20px; align-items: center; padding: 16px; background: var(--card); border-top: 3px solid transparent; margin-top: 8px; }
+.row.done { border-top-color: var(--y); }
+.row.drag { outline: 2px dashed var(--y); outline-offset: -2px; }
+.pv { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.pv img, .pv canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pv .none { position: absolute; inset: 0; display: grid; place-items: center; color: #555; font-weight: 900; font-size: 15px; text-align: center; padding: 8px; }
+.meta .tag { font-size: 13px; color: var(--g); }
+.meta .tt { font-size: 18px; font-weight: 900; line-height: 1.4; }
+.meta a { color: var(--y); font-size: 14px; font-weight: 700; }
+.meta .key { font-size: 12px; color: #666; font-family: ui-monospace, monospace; }
+.pos { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--g); }
+.pos input { width: 160px; accent-color: var(--y); }
+.act { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.btn { min-height: 44px; padding: 0 16px; background: transparent; color: var(--t); border: 1px solid var(--t); font: 700 14px inherit; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.btn.main { background: var(--y); color: #000; border-color: var(--y); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn:focus-visible, .tabs button:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: #000; border-top: 1px solid var(--line); }
+.bar .in { max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.bar b { color: var(--y); }
+.msg { color: var(--g); font-size: 14px; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: minmax(0,1fr); }
+  .act { flex-direction: row; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>作品封面工具</h1>
+  <p class="lead">IG、FB 和其他網站不會自動給封面，所以作品頁才會只顯示「IG」字樣。在這裡把封面一張一張配好，下載後放進網站就好。</p>
+  <ol class="how">
+    <li>點「打開原始貼文」，在 IG 截圖或存下你要的那一格畫面。</li>
+    <li>把圖片拖進對應那一列，或按「選擇圖片」。直式圖片可以用滑桿調整要留哪一段。</li>
+    <li>按最下面的「下載封面包」，得到一個 zip。</li>
+    <li>把 zip 解壓縮到網站資料夾 xinjia-site，同名檔案直接取代。再請 Claude Code 上線。</li>
+  </ol>
+
+  <div class="tabs" role="group" aria-label="顯示哪些作品">
+    <button type="button" data-f="missing" aria-pressed="true">缺封面</button>
+    <button type="button" data-f="all" aria-pressed="false">全部作品</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <p class="msg" id="status" role="status">載入中…</p>
+    <button class="btn main" type="button" id="zip" disabled>下載封面包</button>
+  </div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/covers.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+  const DATA = window.SITE_DATA || { works: [] };
+  const CATS = DATA.categories || {};
+  const HAVE = new Set(window.SITE_COVERS || []);
+  const W = 1280, H = 720;
+  const made = new Map();   // key -> { img, pos, blob }
+  let filter = "missing";
+
+  const yt = u => ((u || "").match(/(?:watch\?v=|youtu\.be\/|shorts\/)([\w-]{11})/) || [])[1] || null;
+  const ig = u => ((u || "").match(/instagram\.com\/(?:reel|reels|p|tv)\/([\w-]+)/) || [])[1] || null;
+  const keyOf = w => w.id || yt(w.url) || ig(w.url) || null;
+  const works = DATA.works.filter(keyOf).slice().sort((a, b) => b.year - a.year);
+  const needs = w => !made.has(keyOf(w)) && !HAVE.has(keyOf(w)) && !yt(w.url) && !w.thumb;
+
+  const list = document.getElementById("list");
+  const status = document.getElementById("status");
+  const zipBtn = document.getElementById("zip");
+
+  function draw(key) {
+    const m = made.get(key);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const s = Math.max(W / m.img.width, H / m.img.height);
+    const dw = m.img.width * s, dh = m.img.height * s;
+    x.drawImage(m.img, (W - dw) / 2, (H - dh) * (m.pos / 100), dw, dh);
+    return c;
+  }
+
+  function currentSrc(w) {
+    const k = keyOf(w);
+    if (HAVE.has(k)) return "../images/works/" + k + ".jpg";
+    if (w.thumb) return "../" + w.thumb;
+    if (yt(w.url)) return "https://i.ytimg.com/vi/" + yt(w.url) + "/hqdefault.jpg";
+    return null;
+  }
+
+  function row(w) {
+    const k = keyOf(w);
+    const r = document.createElement("div");
+    r.className = "row" + (made.has(k) || HAVE.has(k) ? " done" : "");
+    const pv = document.createElement("div"); pv.className = "pv";
+    if (made.has(k)) pv.appendChild(draw(k));
+    else if (currentSrc(w)) { const i = new Image(); i.src = currentSrc(w); i.alt = ""; pv.appendChild(i); }
+    else { const n = document.createElement("span"); n.className = "none"; n.textContent = "還沒有封面"; pv.appendChild(n); }
+
+    const meta = document.createElement("div"); meta.className = "meta";
+    const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = w.year + "｜" + (CATS[w.category] || "");
+    const tt = document.createElement("div"); tt.className = "tt"; tt.textContent = w.title;
+    const a = document.createElement("a"); a.href = w.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "打開原始貼文 ↗";
+    const key = document.createElement("div"); key.className = "key"; key.textContent = "檔名 " + k + ".jpg";
+    meta.append(tag, tt, a, key);
+    if (made.has(k)) {
+      const p = document.createElement("label"); p.className = "pos";
+      const sl = document.createElement("input"); sl.type = "range"; sl.min = 0; sl.max = 100; sl.value = made.get(k).pos; sl.id = "pos-" + k;
+      sl.addEventListener("input", () => { made.get(k).pos = +sl.value; pv.replaceChildren(draw(k)); });
+      p.append("裁切位置", sl); meta.appendChild(p);
+    }
+
+    const act = document.createElement("div"); act.className = "act";
+    const file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true; file.id = "file-" + k;
+    const pick = document.createElement("button"); pick.type = "button"; pick.className = "btn"; pick.textContent = made.has(k) ? "換一張" : "選擇圖片";
+    pick.addEventListener("click", () => file.click());
+    file.addEventListener("change", () => file.files[0] && load(k, file.files[0]));
+    act.append(file, pick);
+    if (made.has(k)) {
+      const del = document.createElement("button"); del.type = "button"; del.className = "btn"; del.textContent = "移除";
+      del.addEventListener("click", () => { made.delete(k); render(); });
+      act.appendChild(del);
+    }
+
+    r.addEventListener("dragover", e => { e.preventDefault(); r.classList.add("drag"); });
+    r.addEventListener("dragleave", () => r.classList.remove("drag"));
+    r.addEventListener("drop", e => { e.preventDefault(); r.classList.remove("drag"); const f = e.dataTransfer.files[0]; if (f) load(k, f); });
+    r.append(pv, meta, act);
+    return r;
+  }
+
+  function load(k, f) {
+    if (!f.type.startsWith("image/")) { status.textContent = "這個檔案不是圖片，請換 JPG 或 PNG。"; return; }
+    const img = new Image();
+    img.onload = () => { made.set(k, { img, pos: img.height > img.width ? 30 : 50 }); render(); };
+    img.onerror = () => { status.textContent = "這張圖片讀不出來，請換一張 JPG 或 PNG。"; };
+    img.src = URL.createObjectURL(f);
+  }
+
+  function render() {
+    const shown = filter === "all" ? works : works.filter(w => needs(w) || made.has(keyOf(w)));
+    list.replaceChildren(...shown.map(row));
+    const left = works.filter(needs).length;
+    status.innerHTML = "";
+    status.append("已配好 ");
+    const b = document.createElement("b"); b.textContent = made.size; status.append(b, " 張，還缺 " + left + " 張。");
+    zipBtn.disabled = !made.size || !window.JSZip;
+  }
+
+  document.querySelectorAll(".tabs button").forEach(btn => btn.addEventListener("click", () => {
+    filter = btn.dataset.f;
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    render();
+  }));
+
+  zipBtn.addEventListener("click", async () => {
+    zipBtn.disabled = true; status.textContent = "打包中…";
+    try {
+      const zip = new JSZip();
+      for (const k of made.keys()) {
+        const blob = await new Promise(res => draw(k).toBlob(res, "image/jpeg", 0.82));
+        zip.file("images/works/" + k + ".jpg", blob);
+      }
+      const all = Array.from(new Set([...HAVE, ...made.keys()])).sort();
+      zip.file("assets/js/covers.js", "/* 作品封面清單：images/works/ 裡已經放好封面的作品代碼。\n   用 tools/covers.html 做封面時，這個檔會一起產生，直接蓋掉即可。 */\nwindow.SITE_COVERS = " + JSON.stringify(all, null, 2) + ";\n");
+      const out = await zip.generateAsync({ type: "blob" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(out); a.download = "作品封面包.zip"; a.click();
+      status.textContent = "已下載 " + made.size + " 張封面。解壓縮到網站資料夾，同名檔案取代。";
+    } catch (e) {
+      status.textContent = "打包失敗：" + e.message;
+    }
+    zipBtn.disabled = false;
+  });
+
+  render();
+}
+</script>
+</body>
+</html>

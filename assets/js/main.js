@@ -50,16 +50,40 @@
 
   /* ---------- 作品卡 ---------- */
   /* YouTube 連結：點了在網頁裡播放（GLightbox），不用跳到 YouTube */
+  /* IG 連結：取出貼文代碼，點了在網頁裡跳出 IG 的嵌入播放器 */
+  function igPost(url) {
+    var m = (url || "").match(/instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/);
+    if (!m) return null;
+    return { kind: m[1] === "reels" ? "reel" : m[1], code: m[2] };
+  }
+
   function lightboxVideo(a, url) {
+    if (!window.GLightbox) return;
     var id = youtubeId(url);
-    if (!id || !window.GLightbox) return;
-    a.href = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    var ig = igPost(url);
+    if (id) {
+      a.href = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      a.setAttribute("data-gallery", "videos");
+    } else if (ig) {
+      a.href = "https://www.instagram.com/" + ig.kind + "/" + ig.code + "/embed/";
+      a.setAttribute("data-gallery", "ig");
+      a.setAttribute("data-width", "420px");
+      a.setAttribute("data-height", "92vh");
+    } else {
+      return; /* FB、其他網站：照舊開新分頁 */
+    }
     a.removeAttribute("target");
     a.classList.add("glightbox", "is-video");
     a.setAttribute("data-type", "external");
-    a.setAttribute("data-gallery", "videos");
     a.appendChild(el("span", { className: "play-badge", "aria-hidden": "true" }));
   }
+
+  /* 封面：images/works/ 裡有對應檔名就用（清單在 covers.js），沒有才用 YouTube 縮圖 */
+  function workKey(w) {
+    var ig = igPost(w.url);
+    return w.id || youtubeId(w.url) || (ig && ig.code) || null;
+  }
+  var COVERS = window.SITE_COVERS || [];
 
   function workCard(w) {
     var hasUrl = !!w.url;
@@ -67,7 +91,8 @@
     if (hasUrl) { card.href = w.url; card.target = "_blank"; card.rel = "noopener"; }
     lightboxVideo(card, w.url);
 
-    var thumbSrc = w.thumb || (youtubeId(w.url) ? "https://i.ytimg.com/vi/" + youtubeId(w.url) + "/hqdefault.jpg" : null);
+    var key = workKey(w);
+    var thumbSrc = w.thumb || (key && COVERS.indexOf(key) > -1 ? "images/works/" + key + ".jpg" : null) || (youtubeId(w.url) ? "https://i.ytimg.com/vi/" + youtubeId(w.url) + "/hqdefault.jpg" : null);
     if (thumbSrc) {
       var img = el("img", { className: "thumb", src: thumbSrc, alt: "", loading: "lazy" });
       img.addEventListener("error", function () {
