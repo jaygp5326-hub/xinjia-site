@@ -2,6 +2,13 @@
 
 > 給 Claude Code 看的專案說明。開始任何工作前先讀完這份。
 
+## 0. 檔案放在哪裡（2026-12-29 定案）
+
+- 正式網站：https://xinjiapk.com ，原始碼在 GitHub `jaygp5326-hub/xinjia-site`，以 GitHub 為準。
+- 主人電腦的網站資料夾：`D:\claude\做一個強大的人\個人網站`。網站檔案直接放在這一層；原始照片、舊工具、數據放在 `網站資料\`（不上傳 GitHub，見 .gitignore）。
+- **每次網站有更新並上線，電腦裡的 `個人網站` 資料夾也要同步成最新版。**
+- 作品封面：用 `tools/covers.html` 配好，下載的封面包解壓縮到網站資料夾，同名檔案取代。
+
 ## 1. 這是什麼
 
 王信傑（Xinjia Wang）的個人網站，要取代目前的 Portaly 頁面（portaly.cc/xinjia）。

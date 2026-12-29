@@ -175,7 +175,7 @@ window.SITE_DATA = {
   teaching: [
     { year: 2026, type: "工作坊", title: "新加坡 TheNextLevel 工作坊", url: "https://www.instagram.com/p/DZcVtZbCXf2/" },
     { year: 2026, type: "工作坊", title: "金牌特務 跑酷大師工作坊", url: "" },
-    { year: 2026, type: "跑酷營隊", title: "蘆洲運動中心 跑酷營隊", url: "" },
+    { type: "跑酷營隊", title: "蘆洲運動中心 跑酷營隊", url: "" },
     { year: 2026, type: "跑酷營隊", title: "樹林跑酷營隊", url: "https://www.instagram.com/p/DhDOEaKhPa0/" },
     { year: 2026, type: "跑酷營隊", title: "華砇實驗教育機構 暑期跑酷探索營", url: "https://www.instagram.com/p/DXymvXrHPax/" },
     { year: 2026, type: "體驗活動", title: "樹林運動中心 聖誕跑酷去", url: "https://www.instagram.com/reel/DhKGrOnhGGb/" },
