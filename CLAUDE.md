@@ -66,6 +66,7 @@
   data.js 另有 `longVideos`（關於頁長影片，點了才載入 YouTube）、`tutorials`（課程頁免費教學）。
   課程頁：4 張入口卡 → 同頁詳細介紹（#kids #adult-private #adult-basic #workshop）＋團體邀約（按鈕到 contact.html#group，表單自動選「團體課程」）。
   網站只做中文，不做英文版；英文大標只是設計。
+- 2027-01-02 合作洽詢頁改版：服務磚（品牌合作在最上面）＋點開預覽視窗，文字在 `assets/js/contact.js` 的 SERVICES，作品自動從 data.js 抓。課程頁教學影片只顯示 data.js tutorials 裡 `showOnSite: true` 的。
 - 頁首和頁尾在 5 個 HTML 裡各有一份，改的時候 5 頁要一起改。
 - 2026-12-11 主人說斜線速度線動效很醜：GSAP 和 assets/fx 已全部拿掉，不要加回來。
 - 2026-12-12 動態效果：主人從 30 選挑了 1、2、4、12、13、14、16、17、18、21、29。開關在 assets/js/fx.js 最上面（OFF 寫編號就關掉），樣式在 assets/css/fx.css（每段 .fx-編號）。主人說「效果 N 不要」就把 N 加進 OFF。網址加 ?fx=show 會標出效果編號。

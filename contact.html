@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/css/fx.css?v=20270102">
 <script src="assets/js/fx.js?v=20270102"></script>
 </head>
-<body data-page="contact">
+<body data-page="contact" class="has-dock">
 <a class="skip-link" href="#main">跳到內容</a>
 
 <!-- ========== 頁首（每頁相同，改的話 5 頁都要改） ========== -->
@@ -37,18 +37,32 @@
 </header>
 
 <main id="main" class="wrap">
-  <div class="page-head cta-head" data-sec="頁面標題"><h1>合作洽詢</h1></div>
+  <div class="page-head ct-head" data-sec="頁面標題">
+    <h1>合作洽詢</h1>
+    <p class="ct-lede">把跑酷放進你的品牌、鏡頭和舞台。點想合作的項目，看過往案例，再直接傳訊息給我。</p>
+    <div class="ct-proof" id="ct-proof"></div>
+  </div>
 
-  <!-- 1 合作項目 -->
-  <section class="sec" data-sec="合作項目" aria-labelledby="svc-title" style="padding-top:40px">
-    <div class="sh"><h2 id="svc-title">合作項目</h2></div>
-    <div class="svc">
-      <article><h3>商業拍攝</h3><p>廣告、品牌形象片、產品影片裡的跑酷演出。從動作設計到現場演出，配合腳本和鏡頭位置把畫面做到位。</p><p class="past">合作過：Hoka、Dcard、Tumaz Apparel、Horizons、非常G車</p></article>
-      <article><h3>動作指導・特技</h3><p>MV、短片、廣告的跑酷動作設計、排練和現場安全。演員不會跑酷也沒關係，我會依他的程度設計動作。</p><p class="past">合作過：黃奇斌〈揣無自己彼單純的心〉MV（動作指導）、火把音樂〈奪回這世代〉MV</p></article>
-      <article><h3>品牌合作・社群短影音</h3><p>IG 短影音業配和長期贊助，把產品自然放進跑酷內容裡。方案 A／B／C 依曝光內容不同，來信索取完整提案。</p><p class="past">合作過：藍光盾、果果能量、VOUX、T-Rex Ultra、Pisooka</p></article>
-      <article><h3>跑酷表演</h3><p>活動開幕、藝術節、校園招生的現場演出，依場地設計表演內容和長度。</p><p class="past">合作過：白晝之夜、松菸水水劇場節、西門電影公園、淡江大學跑酷社</p></article>
-      <article><h3>團體課程・活動</h3><p>企業團建、學校社團、營隊、體驗活動和講座，依人數、年齡和場地設計內容。</p><p class="past">合作過：哈伯祿塔實驗小學、展賦自學團、淡江大學跑酷社、新光三越</p></article>
-      <article><h3>節目・媒體邀約</h3><p>綜藝節目、新聞專訪、人物紀錄片的跑酷演出與受訪。</p><p class="past">上過：綜藝大集合、小明星大跟班、台灣體能王、客家電視台</p></article>
+  <!-- 1 合作項目：服務磚，點了跳出預覽視窗（內容在 assets/js/contact.js） -->
+  <section class="sec ct-sec" data-sec="合作項目" aria-labelledby="svc-title">
+    <div class="ct-label"><h2 id="svc-title">主力服務</h2><span>點擊查看</span></div>
+    <div class="ct-grid-main" id="ct-grid-main"></div>
+    <div class="ct-label"><h2>其他合作</h2></div>
+    <div class="ct-grid-sub" id="ct-grid-sub"></div>
+
+    <div class="ct-label"><h2>合作流程</h2></div>
+    <ol class="ct-steps">
+      <li>LINE 或 Email 告訴我需求</li>
+      <li>回覆提案與報價</li>
+      <li>確認腳本、動作與場地</li>
+      <li>拍攝／演出與交付</li>
+    </ol>
+
+    <div class="ct-label"><h2>給品牌方</h2></div>
+    <div class="ct-kit">
+      <div class="ic" aria-hidden="true">PDF</div>
+      <div class="tx"><strong>Media Kit 合作資料</strong><p>追蹤數、受眾輪廓、合作方案與過往成效，一份看完。</p></div>
+      <button type="button" class="ct-kit-btn" id="ct-kit-btn">索取</button>
     </div>
   </section>
 
@@ -65,6 +79,31 @@
   </section>
 </main>
 
+
+<!-- 合作項目視窗 -->
+<div class="ct-scrim" id="ct-scrim" hidden></div>
+<section class="ct-sheet" id="ct-sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title" hidden>
+  <div class="cs-head" id="cs-head">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="cs-close" id="cs-close" aria-label="關閉">✕</button>
+    <h2 id="cs-title"></h2>
+    <p id="cs-pitch"></p>
+  </div>
+  <div class="cs-body" id="cs-body"></div>
+  <div class="cs-foot">
+    <div id="cs-compose" hidden>
+      <label class="cs-lab" for="cs-msg">幫你寫好了，空格填一填就能送出</label>
+      <textarea id="cs-msg" rows="6"></textarea>
+      <div class="cs-row">
+        <button type="button" class="cs-btn line" id="cs-line">複製並開 LINE</button>
+        <a class="cs-btn ghost" id="cs-mail" href="#" target="_blank" rel="noopener">用 Email 寄</a>
+      </div>
+    </div>
+    <button type="button" class="cs-btn primary" id="cs-ask">洽詢這個項目</button>
+  </div>
+</section>
+<div class="ct-toast" id="ct-toast" role="status" hidden></div>
+<div class="ct-dock"><a href="https://line.me/ti/p/pc4E0de1wx" target="_blank" rel="noopener">LINE 洽詢合作</a></div>
 <!-- ========== 頁尾（每頁相同） ========== -->
 <footer class="ft" data-sec="頁尾">
   <div class="wrap ft-in">
@@ -84,5 +123,6 @@
 <script src="assets/js/data.js?v=20270102"></script>
 <script src="assets/js/covers.js?v=20270102"></script>
 <script src="assets/js/main.js?v=20270102"></script>
+<script src="assets/js/contact.js?v=20270102"></script>
 </body>
 </html>
