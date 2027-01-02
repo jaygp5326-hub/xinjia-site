@@ -416,3 +416,19 @@ body.modal-open { overflow: hidden; }
 .cmodal-body .m-tight .ptable td, .cmodal-body .m-tight .ptable th { padding-top: 5px; padding-bottom: 5px; }
 .cmodal-body .m-tight .btn { margin-top: 14px; width: 100%; justify-content: center; text-align: center; min-height: 44px; }
 @media (max-height: 720px) { .cmodal { padding-top: 10px; padding-bottom: 10px; } .cmodal-box:has(.m-tight) { max-height: 96vh; padding: 20px 16px 14px; } }
+
+/* 2027-01-02 團體邀約擠一點、Email 按鈕 */
+.group-box { padding: 20px 24px; gap: 14px 28px; }
+.group-box p { margin-top: 4px; }
+.group-box .more { margin-top: 4px; }
+.gb-mail { padding: 14px 18px; gap: 2px; }
+.gb-btns { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.gb-btns a, .gb-btns button { font: inherit; font-size: 14px; font-weight: 900; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; border: 2px solid #000; background: #000; color: #fff; text-decoration: none; cursor: pointer; }
+.gb-btns button { background: transparent; color: #000; }
+.gb-mail:hover, .gb-mail:focus-visible { background: var(--y); }
+@media (max-width: 760px) { .group-box { padding: 18px; } }
+/* 免費教學影片：3 支一排 */
+.tut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 700px) { .tut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tut-grid .title { font-size: 13px; } }
+/* 視窗兩欄小資訊 */
+.cmodal-body .m-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }

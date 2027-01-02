@@ -149,7 +149,7 @@
   /* ---------- 免費教學影片（課程頁） ---------- */
   var tutBox = document.getElementById("tutorials");
   if (tutBox && DATA.tutorials) {
-    DATA.tutorials.forEach(function (t, i) {
+    DATA.tutorials.filter(function (t) { return t.showOnSite; }).forEach(function (t, i) {
       var id = youtubeId(t.url);
       var a = el("a", { className: "tut-card", href: t.url, target: "_blank", rel: "noopener" }, [
         el("img", { src: "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg", alt: "", loading: "lazy" }),

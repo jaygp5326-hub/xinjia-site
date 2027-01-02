@@ -130,13 +130,13 @@ window.SITE_DATA = {
 
   /* 免費教學影片（課程頁）：YouTube「小心台階」頻道【跑酷教學系列】，照學習順序排 */
   tutorials: [
-    { level: "入門", title: "跑酷新手的第一堂課", url: "https://www.youtube.com/watch?v=sisDNXm8HGk" },
+    { level: "入門", title: "跑酷新手的第一堂課", showOnSite: true, url: "https://www.youtube.com/watch?v=sisDNXm8HGk" },
     { level: "入門", title: "四足運行", url: "https://www.youtube.com/watch?v=uswqTm86DCI" },
-    { level: "入門", title: "護身", url: "https://www.youtube.com/watch?v=tb_ZL_uDIco" },
+    { level: "入門", title: "護身", showOnSite: true, url: "https://www.youtube.com/watch?v=tb_ZL_uDIco" },
     { level: "入門", title: "後滾翻", url: "https://www.youtube.com/watch?v=1-Dog8oazEw" },
     { level: "入門", title: "欄杆平衡", url: "https://www.youtube.com/watch?v=rP1VfKfKcN4" },
     { level: "跳躍", title: "精準跳", url: "https://www.youtube.com/watch?v=AFWA8EOInUU" },
-    { level: "跳躍", title: "助跑精準跳", url: "https://www.youtube.com/watch?v=vYe_xDi2LHo" },
+    { level: "跳躍", title: "助跑精準跳", showOnSite: true, url: "https://www.youtube.com/watch?v=vYe_xDi2LHo" },
     { level: "跳躍", title: "精準突破", url: "https://www.youtube.com/watch?v=r2q1yYOteoU" },
     { level: "撐躍", title: "安全撐躍", url: "https://www.youtube.com/watch?v=sPKzaTIvp3Y" },
     { level: "撐躍", title: "快速撐躍", url: "https://www.youtube.com/watch?v=vBc3xtjSfkg" },
